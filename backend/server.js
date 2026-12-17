@@ -7,7 +7,7 @@ const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
 
 const { initDb, run, get, all } = require('./db');
-const { requireAuth, requireAdmin } = require('./middleware');
+const { requireAuth, requireAdmin } = require('./authGuard');
 
 const PORT = Number(process.env.PORT) || 5001;
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
