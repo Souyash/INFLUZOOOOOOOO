@@ -8,9 +8,9 @@ const IS_LOCAL_HOST =
   ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
 // Replace the Render URL below with your live Render Web Service URL after deploying backend/
-const PROD_API_BASE_URL = 'https://influzo-api.onrender.com/api';
+const PROD_API_BASE_URL = 'https://influzooooooooo-1.onrender.com/api';
 const API_BASE_URL = IS_LOCAL_HOST ? 'http://localhost:5001/api' : PROD_API_BASE_URL;
-const REQUEST_TIMEOUT_MS = 3500;
+const REQUEST_TIMEOUT_MS = 15000;
 const TOKEN_STORAGE_KEY = 'influzo_token_v1';
 
 function getAuthToken() {
