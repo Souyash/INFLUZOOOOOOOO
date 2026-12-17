@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>INFLUZO — Kolkata Creator Feed</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="feed">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Kolkata Feed</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link active">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="ig-stream" aria-label="Kolkata Creator & Brand Feed">
+      <div class="section-header" style="margin-bottom: 4px;">
+        <div>
+          <p class="eyebrow">Kolkata Marketing Wins</p>
+          <h1 class="section-title">Feed</h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="feed-count" class="count-pill">0 Posts</span>
+          <a href="./publish.html" class="btn btn-gold btn-sm">+ Publish</a>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;">
+        <button type="button" class="btn btn-gold btn-xs" data-feed-filter="all">All Posts</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-feed-filter="success">Completed Deal Wins</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-feed-filter="general">Creator Showcases</button>
+      </div>
+
+      <div id="ig-feed-list" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

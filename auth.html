@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>INFLUZO — Login &amp; Sign Up</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="auth">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Kolkata Hub</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="card auth-card" aria-label="Account Authentication">
+      <div style="margin-bottom: 16px;">
+        <p class="eyebrow">Kolkata Portal Access</p>
+        <h1 class="section-title" id="auth-heading">Welcome Back</h1>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" id="auth-tab-login" class="auth-tab-btn active" aria-selected="true">
+          Login
+        </button>
+        <button type="button" role="tab" id="auth-tab-signup" class="auth-tab-btn" aria-selected="false">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" novalidate>
+        <div class="form-grid" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label for="login-email" class="label">Email <span class="req">*</span></label>
+            <input id="login-email" name="email" type="email" class="input" value="brand@influzo.in" placeholder="you@kolkata.in" required />
+            <span class="field-error" id="err-login-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="label">Password <span class="req">*</span></label>
+            <input id="login-password" name="password" type="password" class="input" value="influzo123" placeholder="••••••••" required />
+            <span class="field-error" id="err-login-password"></span>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" id="login-submit-btn" class="btn btn-gold btn-block">
+            <span class="btn-label">Sign In to Influzo</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signup-form" class="hidden" novalidate>
+        <div class="form-grid" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label class="label">Select Account Role <span class="req">*</span></label>
+            <div class="role-selector" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="role-option">
+                <input type="radio" id="role-brand" name="role" value="brand" checked />
+                <label for="role-brand">Brand</label>
+              </div>
+              <div class="role-option">
+                <input type="radio" id="role-influencer" name="role" value="influencer" />
+                <label for="role-influencer">Influencer</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-name" class="label">Full Name / Brand Name <span class="req">*</span></label>
+            <input id="signup-name" name="name" type="text" class="input" placeholder="e.g., Sienna Cafe or Ananya Roy" required />
+            <span class="field-error" id="err-signup-name"></span>
+          </div>
+
+          <div class="form-group hidden" id="signup-handle-group">
+            <label for="signup-handle" class="label">Instagram Handle</label>
+            <input id="signup-handle" name="instagram_handle" type="text" class="input" placeholder="@kolkata_creator" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email" class="label">Email <span class="req">*</span></label>
+            <input id="signup-email" name="email" type="email" class="input" placeholder="you@brand.in" required />
+            <span class="field-error" id="err-signup-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password" class="label">Password <span class="req">*</span></label>
+            <input id="signup-password" name="password" type="password" class="input" placeholder="Min 6 characters" required />
+            <span class="field-error" id="err-signup-password"></span>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" id="signup-submit-btn" class="btn btn-gold btn-block">
+            <span class="btn-label">Create Influzo Account</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Small Demo Login Area -->
+      <div class="demo-login-box">
+        <span class="muted-text">Demo Login (auto-fills credentials):</span>
+        <div class="demo-login-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <button type="button" class="btn btn-secondary btn-xs" data-fill-demo="brand">Brand</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-fill-demo="creator">Creator</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

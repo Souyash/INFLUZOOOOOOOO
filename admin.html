@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>INFLUZO — Admin Onboarding Panel</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="admin">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Admin Ops</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./admin.html" class="nav-link active">Admin</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab-nav" aria-label="Admin Sections">
+      <div class="container tab-nav-inner" role="tablist">
+        <button type="button" role="tab" class="tab-btn active" data-tab="roster" aria-selected="true">
+          Creator Roster &amp; Vetting
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="onboard" aria-selected="false">
+          Onboard Founding 25
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="briefs" aria-selected="false">
+          Incoming Brand Briefs
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="pitches" aria-selected="false">
+          Pitches
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="chat" aria-selected="false">
+          Agency Chat
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <aside id="offline-banner" class="offline-banner hidden" aria-live="polite">
+      <div class="offline-banner-info">
+        <strong>Offline Mode Active</strong>
+        <span>Showing cached Kolkata roster &amp; briefs. Changes are saved locally until the API reconnects.</span>
+      </div>
+      <div class="offline-banner-actions">
+        <button id="export-csv-btn" type="button" class="btn btn-secondary btn-xs">Export CSV</button>
+        <button id="export-json-btn" type="button" class="btn btn-secondary btn-xs">Export JSON</button>
+        <button id="retry-api-btn" type="button" class="btn btn-outline-gold btn-xs">Retry API</button>
+      </div>
+    </aside>
+
+    <!-- Admin Live KPI Strip -->
+    <div class="kpi-grid" style="margin-top: 0;">
+      <article class="card kpi-card">
+        <span class="kpi-label">Total Roster</span>
+        <span id="admin-kpi-total" class="kpi-value">0</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Vetted</span>
+        <span id="admin-kpi-vetted" class="kpi-value gold-text">0</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Pending Review</span>
+        <span id="admin-kpi-pending" class="kpi-value">0</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Brand Briefs</span>
+        <span id="admin-kpi-briefs" class="kpi-value gold-text">0</span>
+      </article>
+    </div>
+
+    <!-- TAB 1: CREATOR ROSTER & VETTING -->
+    <section id="panel-roster" class="tab-panel active" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Agency Moderation</p>
+          <h1 class="section-title">Creator Roster &amp; Vetting Queue</h1>
+        </div>
+        <div class="roster-utility">
+          <span id="roster-count" class="count-pill">0 Creators</span>
+          <div class="export-inline-group">
+            <button id="roster-export-csv" type="button" class="btn btn-ghost btn-xs">CSV</button>
+            <button id="roster-export-json" type="button" class="btn btn-ghost btn-xs">JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar card">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+          </svg>
+          <input id="roster-search" type="search" class="input" placeholder="Search by creator name or @handle…" />
+        </div>
+
+        <div class="filter-selects">
+          <select id="filter-niche" class="select" aria-label="Filter by Niche">
+            <option value="All">All Niches</option>
+            <option value="Food & Cafes">Food &amp; Cafes</option>
+            <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+            <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+            <option value="Lifestyle">Lifestyle</option>
+          </select>
+
+          <select id="filter-language" class="select" aria-label="Filter by Language">
+            <option value="All">All Languages</option>
+            <option value="Bengali">Bengali</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Bilingual">Bilingual</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="roster-grid" class="roster-grid" aria-live="polite"></div>
+
+      <div id="roster-empty" class="empty-state card hidden">
+        <p class="empty-title">No creators match your filters</p>
+        <p class="empty-subtitle">Try clearing your search or switching niche/language filters.</p>
+        <button id="reset-filters-btn" type="button" class="btn btn-outline-gold btn-sm">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ONBOARD FOUNDING 25 -->
+    <section id="panel-onboard" class="tab-panel hidden" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Founding 25 Intake</p>
+          <h1 class="section-title">Onboard Influencer</h1>
+        </div>
+        <span class="draft-indicator" id="onboard-draft-status" aria-live="polite"></span>
+      </div>
+
+      <form id="onboard-form" class="card form-card" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="creator-name" class="label">Full Name <span class="req">*</span></label>
+            <input id="creator-name" name="name" type="text" class="input" placeholder="e.g., Ananya Chatterjee" required />
+            <span class="field-error" id="err-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-handle" class="label">Instagram Handle <span class="req">*</span></label>
+            <input id="creator-handle" name="instagram_handle" type="text" class="input" placeholder="@kolkata_tastebuds" required />
+            <span class="field-error" id="err-handle"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-niche" class="label">Primary Niche <span class="req">*</span></label>
+            <select id="creator-niche" name="niche" class="select" required>
+              <option value="">Select a niche</option>
+              <option value="Food & Cafes">Food &amp; Cafes</option>
+              <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+              <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+            <span class="field-error" id="err-niche"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-language" class="label">Primary Language <span class="req">*</span></label>
+            <select id="creator-language" name="language" class="select" required>
+              <option value="">Select language</option>
+              <option value="Bengali">Bengali</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Bilingual">Bilingual</option>
+            </select>
+            <span class="field-error" id="err-language"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-city" class="label">City <span class="req">*</span></label>
+            <input id="creator-city" name="city" type="text" class="input" value="Kolkata" required />
+            <span class="field-error" id="err-city"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-followers" class="label">Followers <span class="req">*</span></label>
+            <input id="creator-followers" name="followers" type="number" min="500" step="100" class="input" placeholder="e.g., 45000" required />
+            <span class="field-error" id="err-followers"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-views" class="label">Average Reel Views <span class="req">*</span></label>
+            <input id="creator-views" name="avg_reel_views" type="number" min="100" step="100" class="input" placeholder="e.g., 18500" required />
+            <span class="field-error" id="err-views"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-rate" class="label">Reel Rate (₹) <span class="req">*</span></label>
+            <input id="creator-rate" name="reel_rate" type="number" min="500" step="500" class="input" placeholder="e.g., 8500" required />
+            <span class="field-error" id="err-rate"></span>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="creator-upi" class="label">UPI ID <span class="muted">(Optional)</span></label>
+            <input id="creator-upi" name="upi_id" type="text" class="input" placeholder="e.g., ananya@okaxis" />
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" id="onboard-reset-btn" class="btn btn-ghost">Clear Form</button>
+          <button type="submit" id="onboard-submit-btn" class="btn btn-gold">
+            <span class="btn-label">Onboard to Founding 25</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 3: INCOMING BRAND BRIEFS -->
+    <section id="panel-briefs" class="tab-panel hidden" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Campaign Pipeline</p>
+          <h1 class="section-title">Incoming Brand Briefs</h1>
+        </div>
+      </div>
+      <div id="admin-briefs-grid" class="roster-grid"></div>
+    </section>
+
+    <!-- TAB 4: TWO-WAY PITCHES -->
+    <section id="panel-pitches" class="tab-panel hidden" role="tabpanel">
+      <div id="pitches-mount"></div>
+    </section>
+
+    <!-- TAB 5: AGENCY CHAT -->
+    <section id="panel-chat" class="tab-panel hidden" role="tabpanel">
+      <div id="chat-mount"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

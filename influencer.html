@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>INFLUZO — Influencer Portal</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="influencer">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Creator Portal</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link active">Influencers</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab-nav" aria-label="Influencer Sections">
+      <div class="container tab-nav-inner" role="tablist">
+        <button type="button" role="tab" class="tab-btn active" data-tab="opportunities" aria-selected="true">
+          Open Brand Briefs
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="profile" aria-selected="false">
+          My Founding 25 Profile
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="pitches" aria-selected="false">
+          Pitches
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="chat" aria-selected="false">
+          Agency Chat
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <aside id="offline-banner" class="offline-banner hidden" aria-live="polite">
+      <div class="offline-banner-info">
+        <strong>Offline Mode Active</strong>
+        <span>Viewing cached brand briefs. Profile updates &amp; applications are saved locally until sync.</span>
+      </div>
+      <div class="offline-banner-actions">
+        <button id="retry-api-btn" type="button" class="btn btn-outline-gold btn-xs">Retry API</button>
+      </div>
+    </aside>
+
+    <!-- Live Creator Vetting Status Banner -->
+    <section id="influencer-status-card" class="card" style="padding: 18px; margin-bottom: 20px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+          <p class="eyebrow">Kolkata Founding 25 Status</p>
+          <h2 id="inf-status-name" style="margin: 0; font-family: var(--font-display); font-size: 1.2rem;">Creator Profile</h2>
+          <p id="inf-status-meta" class="muted-text" style="margin: 4px 0 0;">Complete your Founding 25 profile to get vetted for Kolkata brand campaigns.</p>
+        </div>
+        <span id="inf-vetting-badge" class="vetting-badge vetting-pending">Not Submitted</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: OPEN BRAND BRIEFS -->
+    <section id="panel-opportunities" class="tab-panel active" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Live Kolkata Campaigns</p>
+          <h1 class="section-title">Open Brand Briefs</h1>
+        </div>
+        <span id="opportunities-count" class="count-pill">0 Briefs</span>
+      </div>
+
+      <div id="influencer-briefs-grid" class="roster-grid"></div>
+    </section>
+
+    <!-- TAB 2: MY FOUNDING 25 PROFILE / ONBOARDING -->
+    <section id="panel-profile" class="tab-panel hidden" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Founding 25 Application</p>
+          <h1 class="section-title">Submit / Update Creator Profile</h1>
+        </div>
+        <span class="draft-indicator" id="onboard-draft-status" aria-live="polite"></span>
+      </div>
+
+      <form id="onboard-form" class="card form-card" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="creator-name" class="label">Full Name <span class="req">*</span></label>
+            <input id="creator-name" name="name" type="text" class="input" placeholder="e.g., Ananya Chatterjee" required />
+            <span class="field-error" id="err-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-handle" class="label">Instagram Handle <span class="req">*</span></label>
+            <input id="creator-handle" name="instagram_handle" type="text" class="input" placeholder="@kolkata_tastebuds" required />
+            <span class="field-error" id="err-handle"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-niche" class="label">Primary Niche <span class="req">*</span></label>
+            <select id="creator-niche" name="niche" class="select" required>
+              <option value="">Select a niche</option>
+              <option value="Food & Cafes">Food &amp; Cafes</option>
+              <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+              <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+            <span class="field-error" id="err-niche"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-language" class="label">Primary Language <span class="req">*</span></label>
+            <select id="creator-language" name="language" class="select" required>
+              <option value="">Select language</option>
+              <option value="Bengali">Bengali</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Bilingual">Bilingual</option>
+            </select>
+            <span class="field-error" id="err-language"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-city" class="label">City <span class="req">*</span></label>
+            <input id="creator-city" name="city" type="text" class="input" value="Kolkata" required />
+            <span class="field-error" id="err-city"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-followers" class="label">Followers <span class="req">*</span></label>
+            <input id="creator-followers" name="followers" type="number" min="500" step="100" class="input" placeholder="e.g., 45000" required />
+            <span class="field-error" id="err-followers"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-views" class="label">Average Reel Views <span class="req">*</span></label>
+            <input id="creator-views" name="avg_reel_views" type="number" min="100" step="100" class="input" placeholder="e.g., 18500" required />
+            <span class="field-error" id="err-views"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-rate" class="label">Reel Rate (₹) <span class="req">*</span></label>
+            <input id="creator-rate" name="reel_rate" type="number" min="500" step="500" class="input" placeholder="e.g., 8500" required />
+            <span class="field-error" id="err-rate"></span>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="creator-upi" class="label">UPI ID <span class="muted">(Optional — for fast creator payouts)</span></label>
+            <input id="creator-upi" name="upi_id" type="text" class="input" placeholder="e.g., ananya@okaxis" />
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" id="onboard-reset-btn" class="btn btn-ghost">Clear Form</button>
+          <button type="submit" id="onboard-submit-btn" class="btn btn-gold">
+            <span class="btn-label">Submit Profile for Vetting</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 3: TWO-WAY PITCHES -->
+    <section id="panel-pitches" class="tab-panel hidden" role="tabpanel">
+      <div id="pitches-mount"></div>
+    </section>
+
+    <!-- TAB 4: AGENCY CHAT -->
+    <section id="panel-chat" class="tab-panel hidden" role="tabpanel">
+      <div id="chat-mount"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

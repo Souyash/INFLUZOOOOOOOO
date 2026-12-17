@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Influzo" />
+  <meta
+    name="description"
+    content="Influzo — Kolkata's agency-led influencer marketing & creator-brand matchmaking platform."
+  />
+  <title>INFLUZO — Kolkata Creator &amp; Brand Matchmaking</title>
+
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="landing">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Kolkata Hub</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link active">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login / Sign Up</a>
+        </div>
+
+        <button id="open-install-modal-btn" type="button" class="btn btn-outline-gold btn-sm" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="hide-xs">Install App</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <aside id="offline-banner" class="offline-banner hidden" aria-live="polite">
+      <div class="offline-banner-info">
+        <strong>Offline Mode Active</strong>
+        <span>Showing live cached Kolkata data from local storage. Syncs automatically when the backend reconnects.</span>
+      </div>
+      <div class="offline-banner-actions">
+        <button id="retry-api-btn" type="button" class="btn btn-outline-gold btn-xs">Retry API</button>
+      </div>
+    </aside>
+
+    <!-- Kinetic Metapic-Inspired Hero + Floating Stage -->
+    <section class="kinetic-hero">
+      <div class="audience-switch" role="tablist" aria-label="Audience Switch">
+        <button type="button" class="audience-pill active" data-audience="creator">• For Creators</button>
+        <button type="button" class="audience-pill" data-audience="brand">For Brands</button>
+      </div>
+
+      <h1 class="kinetic-title" id="hero-dynamic-title">
+        <span class="kinetic-word d1">Where</span>
+        <span class="kinetic-word d2 editorial-italic gold-text">Creators</span>
+        <span class="kinetic-word d3">and</span>
+        <span class="kinetic-word d4">Brands</span>
+        <span class="kinetic-word d5 editorial-italic gold-text">Grow.</span>
+      </h1>
+
+      <p class="kinetic-sub" id="hero-dynamic-sub">
+        Kolkata's executive creator-brand matchmaking platform — vetted Founding 25 talent, transparent milestone cuts, and verified campaign ROI.
+      </p>
+
+      <div class="hero-cta-group" style="justify-content: center;">
+        <a id="hero-primary-cta" href="./auth.html" class="btn btn-gold">Sign up as a Creator</a>
+        <a id="hero-secondary-cta" href="./brand.html" class="btn btn-outline-gold">Are you a Brand?</a>
+      </div>
+
+      <!-- Floating Phone & Orbiting Kolkata Cards -->
+      <div class="orbit-stage" aria-label="Influzo Showcase">
+        <div class="float-tile t1">
+          <div class="ig-avatar">SC</div>
+          <div>
+            <strong>@banglatech_sayan</strong>
+            <div class="muted-text" style="font-size: 0.72rem;">★ 5.0 • 18 Deals</div>
+          </div>
+        </div>
+
+        <div class="float-tile t2">
+          <span class="genuinity-pill">98% Genuine</span>
+          <strong>Sienna Cafe</strong>
+        </div>
+
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <p class="eyebrow" style="margin-bottom: 8px;">Kolkata Hub</p>
+            <div class="brand-logo" style="font-size: 1.6rem; margin-bottom: 10px;">
+              INFLU<span class="brand-accent">ZO</span>
+            </div>
+            <p class="editorial-italic" style="font-size: 1.25rem; margin: 0 0 12px; color: var(--text);">
+              Content meets <span class="gold-text">performance</span>
+            </p>
+            <span class="rating-pill">Founding 25 Live</span>
+          </div>
+        </div>
+
+        <div class="float-tile t3">
+          <span class="rating-pill">15% Cut</span>
+          <strong>Silver Milestone</strong>
+        </div>
+
+        <div class="float-tile t4">
+          <div class="ig-avatar">RM</div>
+          <div>
+            <strong>@ballygunge_edit</strong>
+            <div class="muted-text" style="font-size: 0.72rem;">4.2x ROI • Kolkata</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Section: The Platform Where Content Meets Performance -->
+    <section aria-label="Platform Performance Showcase">
+      <div style="text-align: center; margin-bottom: 18px;">
+        <h2 class="section-title" style="font-size: clamp(1.6rem, 3.5vw, 2.3rem);">
+          The Platform Where <span class="editorial-italic gold-text">Content</span> Meets <span class="editorial-italic">Performance</span>
+        </h2>
+        <p class="muted-text" style="margin: 6px auto 0; max-width: 56ch;">
+          Empowering Kolkata creators to earn from their influence. Helping brands grow through real connections and transparent results.
+        </p>
+      </div>
+
+      <div class="bento-perf-grid">
+        <article class="card bento-card">
+          <div>
+            <span class="tag" style="margin-bottom: 10px; display: inline-block;">For Brands</span>
+            <div class="brand-mosaic" style="margin-top: 10px;">
+              <div class="mosaic-chip">Sienna Cafe</div>
+              <div class="mosaic-chip">Kalyani Jewels</div>
+              <div class="mosaic-chip">GadgetBay</div>
+              <div class="mosaic-chip">Ballygunge Looms</div>
+              <div class="mosaic-chip">Roast &amp; Brew</div>
+              <div class="mosaic-chip">Park Street Hub</div>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin: 0 0 4px; font-family: var(--font-display); font-size: 1.25rem;">
+              Scale with <span class="editorial-italic gold-text">trusted voices</span>
+            </h3>
+            <p class="muted-text" style="margin: 0;">Verified 95%+ genuine Kolkata brands paired with vetted creators.</p>
+          </div>
+        </article>
+
+        <article class="card bento-card">
+          <div>
+            <span class="tag" style="margin-bottom: 10px; display: inline-block;">For Creators</span>
+            <div class="creator-collage" style="margin-top: 10px;">
+              <div class="collage-tile">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" alt="Kolkata Food Reel" loading="lazy" />
+                <span class="collage-pill">★ 4.9</span>
+              </div>
+              <div class="collage-tile">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Kolkata Fashion Reel" loading="lazy" />
+                <span class="collage-pill">14 Deals</span>
+              </div>
+              <div class="collage-tile">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80" alt="Kolkata Tech Reel" loading="lazy" />
+                <span class="collage-pill">10% Cut</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin: 0 0 4px; font-family: var(--font-display); font-size: 1.25rem;">
+              Monetize with <span class="editorial-italic gold-text">authenticity</span>
+            </h3>
+            <p class="muted-text" style="margin: 0;">Share what you love, unlock lower agency cuts on milestones, and get paid via UPI.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Realtime Live Kolkata Activity (Auth-Gated) -->
+    <section aria-label="Live Kolkata Activity">
+      <div class="card activity-card">
+        <div class="section-header" style="margin-bottom: 8px;">
+          <div>
+            <p class="eyebrow">Realtime Pulse</p>
+            <h2 style="margin: 0; font-size: 1.1rem; font-family: var(--font-display);">Live Kolkata Activity</h2>
+          </div>
+          <span id="pulse-sync-time" class="count-pill">Live</span>
+        </div>
+        <div id="landing-activity-feed" class="activity-feed" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Realtime KPI Strip -->
+    <section aria-label="Live Platform Metrics">
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <span class="kpi-label">Total Creators</span>
+          <span id="kpi-total-creators" class="kpi-value">0</span>
+          <span class="kpi-sub">Kolkata Hub Roster</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Vetted Creators</span>
+          <span id="kpi-vetted-creators" class="kpi-value gold-text">0</span>
+          <span class="kpi-sub">Agency Verified</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Founding 25 Slots</span>
+          <span id="kpi-slots-left" class="kpi-value">25</span>
+          <span class="kpi-sub">Remaining Intake</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Active Brief Volume</span>
+          <span id="kpi-campaign-volume" class="kpi-value gold-text">₹0</span>
+          <span class="kpi-sub">Brand Payout Pool</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Three Dedicated Portals -->
+    <section aria-label="Role Portals">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Dedicated Workspaces</p>
+          <h2 class="section-title">Choose Your Portal</h2>
+        </div>
+      </div>
+
+      <div class="portal-split-grid">
+        <article class="card portal-card">
+          <div>
+            <p class="eyebrow">For Businesses</p>
+            <h2>Brand Portal</h2>
+            <p>Browse vetted Kolkata creators, shortlist talent, and calculate your campaign investment with our live 20% transparent estimator.</p>
+            <ul class="portal-list">
+              <li>Filter by Food, Fashion, Tech &amp; Lifestyle</li>
+              <li>One-click creator shortlisting</li>
+              <li>Instant ₹ payout + fee breakdown</li>
+            </ul>
+          </div>
+          <a href="./brand.html" class="btn btn-gold btn-block">Open Brand Portal</a>
+        </article>
+
+        <article class="card portal-card">
+          <div>
+            <p class="eyebrow">For Creators</p>
+            <h2>Influencer Portal</h2>
+            <p>Apply for Kolkata's Founding 25 cohort, track your agency vetting status in real time, and apply to open brand briefs.</p>
+            <ul class="portal-list">
+              <li>Live Pending / Vetted status tracker</li>
+              <li>Transparent Reel Rate &amp; UPI payouts</li>
+              <li>Direct Kolkata brand opportunities</li>
+            </ul>
+          </div>
+          <a href="./influencer.html" class="btn btn-outline-gold btn-block">Open Influencer Portal</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Live Vetted Creators Spotlight -->
+    <section aria-label="Vetted Kolkata Creators">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Agency Verified</p>
+          <h2 class="section-title">Featured Kolkata Creators</h2>
+        </div>
+        <a href="./brand.html" class="btn btn-ghost btn-sm">Browse All &rarr;</a>
+      </div>
+      <div id="landing-featured-grid" class="roster-grid"></div>
+    </section>
+  </main>
+
+  <!-- Install App Modal -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Standalone PWA</p>
+          <h2 id="install-modal-title">Install Influzo App</h2>
+        </div>
+        <button id="close-install-modal-btn" type="button" class="icon-btn" aria-label="Close install dialog">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <p class="modal-desc">Run Influzo directly from your home screen or desktop dock — no Play Store required.</p>
+      <div class="install-box">
+        <h3>Android, Chrome &amp; Desktop</h3>
+        <p id="install-prompt-hint" class="muted-text">Install as a standalone app with offline roster caching.</p>
+        <button id="trigger-install-btn" type="button" class="btn btn-gold btn-block">Install Influzo Now</button>
+      </div>
+      <div class="install-box">
+        <h3>iPhone &amp; iPad (iOS Safari)</h3>
+        <ol class="ios-steps">
+          <li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> in the top-right corner.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

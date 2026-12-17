@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>INFLUZO — Member Account</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="account">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Account</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./account.html" class="nav-link active">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Member Profile Header -->
+    <section class="card account-header-card" aria-label="Member Profile">
+      <div class="account-top">
+        <div id="acc-avatar" class="account-avatar-lg">IZ</div>
+        <div style="flex: 1; min-width: 220px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span id="acc-role-chip" class="role-chip">member</span>
+            <span id="acc-city" class="muted-text">Kolkata</span>
+          </div>
+          <h1 id="acc-name" class="section-title" style="margin-bottom: 2px;">Member Name</h1>
+          <p id="acc-handle" style="margin: 0 0 6px; color: var(--gold); font-weight: 600;">@handle</p>
+          <p id="acc-bio" class="muted-text" style="margin: 0;">Kolkata creator &amp; brand collaborator on Influzo.</p>
+        </div>
+      </div>
+
+      <div class="account-stats-row">
+        <div class="metric-item">
+          <span class="metric-label">Posts</span>
+          <span id="acc-stat-posts" class="metric-value">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Total Likes</span>
+          <span id="acc-stat-likes" class="metric-value gold-text">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Pitches Sent</span>
+          <span id="acc-stat-pitches" class="metric-value">0</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="campaign-layout">
+      <!-- Member's Instagram-Style 3-Column Post Grid -->
+      <section aria-label="Member Posts">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Showcase</p>
+            <h2 class="section-title">My Feed Posts</h2>
+          </div>
+          <a href="./feed.html" class="btn btn-outline-gold btn-sm">+ New Post</a>
+        </div>
+        <div id="acc-posts-grid" class="ig-profile-grid"></div>
+      </section>
+
+      <!-- Edit Account Profile Form -->
+      <aside>
+        <form id="account-profile-form" class="card form-card" novalidate>
+          <p class="eyebrow">Account Settings</p>
+          <h2 style="margin: 0 0 14px; font-family: var(--font-display); font-size: 1.15rem;">Edit Profile</h2>
+
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+              <label for="acc-input-name" class="label">Display Name <span class="req">*</span></label>
+              <input id="acc-input-name" name="name" type="text" class="input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="acc-input-handle" class="label">Instagram Handle</label>
+              <input id="acc-input-handle" name="instagram_handle" type="text" class="input" placeholder="@yourhandle" />
+            </div>
+
+            <div class="form-group">
+              <label for="acc-input-city" class="label">City</label>
+              <input id="acc-input-city" name="city" type="text" class="input" value="Kolkata" />
+            </div>
+
+            <div class="form-group">
+              <label for="acc-input-bio" class="label">Bio</label>
+              <textarea id="acc-input-bio" name="bio" rows="3" class="textarea" placeholder="Tell brands &amp; creators about your work in Kolkata…"></textarea>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" id="acc-save-btn" class="btn btn-gold btn-block">
+              <span class="btn-label">Save Profile</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

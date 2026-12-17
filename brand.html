@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>INFLUZO — Brand Portal</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="brand">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Brand Portal</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link active">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab-nav" aria-label="Brand Sections">
+      <div class="container tab-nav-inner" role="tablist">
+        <button type="button" role="tab" class="tab-btn active" data-tab="discover" aria-selected="true">
+          Discover Vetted Creators
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="brief" aria-selected="false">
+          Campaign Brief &amp; Estimator
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="campaigns" aria-selected="false">
+          Submitted Briefs
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="pitches" aria-selected="false">
+          Pitches
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="chat" aria-selected="false">
+          Agency Chat
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <aside id="offline-banner" class="offline-banner hidden" aria-live="polite">
+      <div class="offline-banner-info">
+        <strong>Offline Mode Active</strong>
+        <span>Browsing cached Kolkata creators. Briefs submitted offline are saved locally until sync.</span>
+      </div>
+      <div class="offline-banner-actions">
+        <button id="retry-api-btn" type="button" class="btn btn-outline-gold btn-xs">Retry API</button>
+      </div>
+    </aside>
+
+    <!-- TAB 1: DISCOVER VETTED CREATORS -->
+    <section id="panel-discover" class="tab-panel active" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Agency-Vetted Talent</p>
+          <h1 class="section-title">Discover Kolkata Creators</h1>
+        </div>
+        <span id="brand-creator-count" class="count-pill">0 Vetted</span>
+      </div>
+
+      <div id="brand-shortlist-bar" class="shortlist-bar hidden">
+        <span class="muted-text" style="font-weight: 600;">Shortlisted:</span>
+        <div id="shortlist-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        <button id="use-shortlist-btn" type="button" class="btn btn-gold btn-xs" style="margin-left: auto;">
+          Build Brief with Shortlist &rarr;
+        </button>
+      </div>
+
+      <div class="filter-bar card">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+          </svg>
+          <input id="brand-search" type="search" class="input" placeholder="Search vetted creators or @handle…" />
+        </div>
+        <div class="filter-selects">
+          <select id="brand-filter-niche" class="select" aria-label="Filter by Niche">
+            <option value="All">All Niches</option>
+            <option value="Food & Cafes">Food &amp; Cafes</option>
+            <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+            <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+            <option value="Lifestyle">Lifestyle</option>
+          </select>
+          <select id="brand-filter-language" class="select" aria-label="Filter by Language">
+            <option value="All">All Languages</option>
+            <option value="Bengali">Bengali</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Bilingual">Bilingual</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="brand-creators-grid" class="roster-grid"></div>
+    </section>
+
+    <!-- TAB 2: CAMPAIGN BRIEF & ESTIMATOR -->
+    <section id="panel-brief" class="tab-panel hidden" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Transparent Agency Pricing</p>
+          <h1 class="section-title">Brand Campaign Brief &amp; Estimator</h1>
+        </div>
+        <span class="draft-indicator" id="campaign-draft-status" aria-live="polite"></span>
+      </div>
+
+      <div class="campaign-layout">
+        <form id="campaign-form" class="card form-card" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="brand-name" class="label">Brand Name <span class="req">*</span></label>
+              <input id="brand-name" name="brand_name" type="text" class="input" placeholder="e.g., Sienna Cafe & Roastery" required />
+              <span class="field-error" id="err-brand-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="brand-email" class="label">Contact Email <span class="req">*</span></label>
+              <input id="brand-email" name="contact_email" type="email" class="input" placeholder="marketing@brand.in" required />
+              <span class="field-error" id="err-brand-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="brand-niche" class="label">Target Niche <span class="req">*</span></label>
+              <select id="brand-niche" name="target_niche" class="select" required>
+                <option value="">Select target niche</option>
+                <option value="Food & Cafes">Food &amp; Cafes</option>
+                <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+                <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+                <option value="Lifestyle">Lifestyle</option>
+              </select>
+              <span class="field-error" id="err-brand-niche"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="brand-budget" class="label">Creator Budget (₹) <span class="req">*</span></label>
+              <input id="brand-budget" name="creator_budget" type="number" min="1000" step="500" class="input" placeholder="e.g., 50000" required />
+              <span class="field-error" id="err-brand-budget"></span>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="brand-notes" class="label">Campaign Brief Notes <span class="req">*</span></label>
+              <textarea id="brand-notes" name="brief_notes" rows="4" class="textarea" placeholder="Describe deliverables, launch dates, store visits, or shortlisted creators…" required></textarea>
+              <span class="field-error" id="err-brand-notes"></span>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" id="campaign-reset-btn" class="btn btn-ghost">Reset</button>
+            <button type="submit" id="campaign-submit-btn" class="btn btn-gold">
+              <span class="btn-label">Submit Campaign Brief</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+
+        <aside class="estimator-column">
+          <div class="card estimator-card" aria-live="polite">
+            <div class="estimator-header">
+              <span class="eyebrow">Live Estimate</span>
+              <h2>Investment Breakdown</h2>
+            </div>
+            <dl class="breakdown-list">
+              <div class="breakdown-row">
+                <dt>Creator Payout Pool</dt>
+                <dd id="est-payout">₹0</dd>
+              </div>
+              <div class="breakdown-row">
+                <dt>Influzo Management Fee <span class="fee-tag">20%</span></dt>
+                <dd id="est-fee">₹0</dd>
+              </div>
+              <div class="breakdown-divider"></div>
+              <div class="breakdown-row breakdown-total">
+                <dt>Total Estimated Investment</dt>
+                <dd id="est-total" class="gold-text">₹0</dd>
+              </div>
+            </dl>
+            <p class="estimator-note">
+              100% of the Creator Payout Pool goes directly to vetted Kolkata creators.
+            </p>
+          </div>
+
+          <div id="campaign-confirmation" class="card confirmation-card hidden" aria-live="polite">
+            <div class="confirmation-badge">Brief Submitted</div>
+            <h3 id="confirm-brand-title">Campaign Confirmed</h3>
+            <p class="confirm-meta" id="confirm-meta"></p>
+            <div class="confirm-totals">
+              <span>Total Investment:</span>
+              <strong id="confirm-total" class="gold-text"></strong>
+            </div>
+            <button id="new-campaign-btn" type="button" class="btn btn-outline-gold btn-sm">Create Another Brief</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: SUBMITTED BRIEFS -->
+    <section id="panel-campaigns" class="tab-panel hidden" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Campaign History</p>
+          <h1 class="section-title">Submitted Brand Briefs</h1>
+        </div>
+      </div>
+      <div id="brand-campaigns-grid" class="roster-grid"></div>
+    </section>
+
+    <!-- TAB 4: TWO-WAY PITCHES -->
+    <section id="panel-pitches" class="tab-panel hidden" role="tabpanel">
+      <div id="pitches-mount"></div>
+    </section>
+
+    <!-- TAB 5: AGENCY CHAT -->
+    <section id="panel-chat" class="tab-panel hidden" role="tabpanel">
+      <div id="chat-mount"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

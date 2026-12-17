@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>INFLUZO — Publish Item &amp; Milestones</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="publish">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Publish Studio</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link active">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Real-Time Milestone & Commission Cut Progress -->
+    <section class="card" style="padding: 20px; margin-bottom: 22px; border-color: var(--gold-border);">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+        <div>
+          <p class="eyebrow">Milestone Rewards &amp; Agency Cut</p>
+          <h1 id="ms-current-tier" class="section-title" style="margin-bottom: 2px;">Starter Tier</h1>
+          <p id="ms-progress-text" class="muted-text" style="margin: 0;">Loading milestone progress…</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="ms-cut-badge" class="rating-pill" style="font-size: 0.9rem; padding: 6px 14px;">20% Agency Cut</span>
+          <button id="ms-celebrate-btn" type="button" class="btn btn-outline-gold btn-sm">Post Milestone Win</button>
+        </div>
+      </div>
+
+      <div style="height: 10px; background: #0d0d0d; border: 1px solid var(--border); border-radius: 9999px; overflow: hidden; margin-bottom: 16px;">
+        <div id="ms-progress-bar" style="height: 100%; width: 0%; background: var(--gold); transition: width 300ms ease;"></div>
+      </div>
+
+      <div id="ms-tiers-grid" class="kpi-grid" style="margin: 0;"></div>
+    </section>
+
+    <div class="campaign-layout">
+      <!-- Dedicated Publish Item Form -->
+      <form id="publish-item-form" class="card form-card" novalidate>
+        <p class="eyebrow">Syncs Directly to Kolkata Feed</p>
+        <h2 style="margin: 0 0 14px; font-family: var(--font-display); font-size: 1.2rem;">Publish Item / Milestone Post</h2>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pub-post-type" class="label">Post Type</label>
+            <select id="pub-post-type" name="post_type" class="select">
+              <option value="success">Completed Campaign Win</option>
+              <option value="milestone">Milestone Celebration</option>
+              <option value="showcase">Creator / Brand Showcase</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pub-niche" class="label">Niche</label>
+            <select id="pub-niche" name="niche" class="select">
+              <option value="Food & Cafes">Food &amp; Cafes</option>
+              <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+              <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pub-ratio" class="label">Instagram Frame Size</label>
+            <select id="pub-ratio" name="aspect_ratio" class="select">
+              <option value="4:5">4:5 Portrait (Standard IG)</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="16:9">16:9 Widescreen</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pub-media-url" class="label">Image URL <span class="muted">(Optional)</span></label>
+            <input id="pub-media-url" name="media_url" type="url" class="input" placeholder="https://images.unsplash.com/..." />
+          </div>
+
+          <div class="form-group" id="pub-brand-wrap">
+            <label for="pub-brand-name" class="label">Brand / Milestone Tag</label>
+            <input id="pub-brand-name" name="brand_name" type="text" class="input" placeholder="e.g., Sienna Cafe or Silver Milestone (15% Cut)" />
+          </div>
+
+          <div class="form-group" id="pub-deal-wrap">
+            <label for="pub-deal-value" class="label">Deal Value (₹)</label>
+            <input id="pub-deal-value" name="deal_value" type="number" min="0" step="500" class="input" placeholder="e.g., 45000" />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="pub-roi" class="label">Outcome / Milestone Summary</label>
+            <input id="pub-roi" name="roi_metric" type="text" class="input" placeholder="e.g., 3.8x Reach • 94K Views or Unlocked 15% Cut" />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="pub-caption" class="label">Caption <span class="req">*</span></label>
+            <textarea id="pub-caption" name="caption" rows="4" class="textarea" placeholder="Share your completed campaign story, milestone unlocked, or brand collaboration…" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <a href="./feed.html" class="btn btn-ghost">View Live Feed</a>
+          <button type="submit" id="pub-submit-btn" class="btn btn-gold">
+            <span class="btn-label">Publish Now</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Real-Time Onboarding & Brand Onboard Quick Card -->
+      <aside style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="card" style="padding: 18px;">
+          <p class="eyebrow">Realtime Hub Status</p>
+          <h3 style="margin: 0 0 12px; font-family: var(--font-display); font-size: 1.05rem;">Live Kolkata Onboarding</h3>
+          <div class="metrics-grid" style="margin-bottom: 0;">
+            <div class="metric-item">
+              <span class="metric-label">Creators</span>
+              <span id="rt-creators" class="metric-value">0</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Brands</span>
+              <span id="rt-brands" class="metric-value gold-text">0</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Founding 25</span>
+              <span id="rt-slots" class="metric-value">25 left</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="brand-onboard-form" class="card form-card" novalidate>
+          <p class="eyebrow">Instant Brand Onboarding</p>
+          <h3 style="margin: 0 0 12px; font-family: var(--font-display); font-size: 1.05rem;">Register Kolkata Brand</h3>
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+              <label for="ob-brand-name" class="label">Brand Name <span class="req">*</span></label>
+              <input id="ob-brand-name" name="name" type="text" class="input" placeholder="e.g., Flurys Park Street" required />
+            </div>
+            <div class="form-group">
+              <label for="ob-brand-industry" class="label">Industry <span class="req">*</span></label>
+              <select id="ob-brand-industry" name="industry" class="select" required>
+                <option value="Food & Cafes">Food &amp; Cafes</option>
+                <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+                <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+                <option value="Lifestyle">Lifestyle</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button type="submit" id="ob-brand-btn" class="btn btn-outline-gold btn-block">Onboard Brand to SQLite</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
