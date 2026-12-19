@@ -296,6 +296,40 @@ async function updateAccountProfile(payload) {
   });
 }
 
+/**
+ * GET /api/my-deals (Only returns ongoing deals for the signed-in user)
+ */
+async function getMyDeals() {
+  return apiRequest('/my-deals', { method: 'GET' });
+}
+
+/**
+ * GET /api/deals (Admin Matchmaking Pipeline)
+ */
+async function getDeals() {
+  return apiRequest('/deals', { method: 'GET' });
+}
+
+/**
+ * POST /api/deals
+ */
+async function createDeal(payload) {
+  return apiRequest('/deals', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * PATCH /api/deals/:id/stage
+ */
+async function updateDealStage(id, stage) {
+  return apiRequest(`/deals/${encodeURIComponent(id)}/stage`, {
+    method: 'PATCH',
+    body: JSON.stringify({ stage }),
+  });
+}
+
 window.InfluzoAPI = {
   API_BASE_URL,
   getAuthToken,
@@ -324,6 +358,10 @@ window.InfluzoAPI = {
   shareFeedPost,
   getAccountProfile,
   updateAccountProfile,
+  getMyDeals,
+  getDeals,
+  createDeal,
+  updateDealStage,
   login,
   signup,
 };

@@ -50,6 +50,9 @@
         <button type="button" role="tab" class="tab-btn active" data-tab="roster" aria-selected="true">
           Creator Roster &amp; Vetting
         </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="deals" aria-selected="false">
+          Matchmaking Desk
+        </button>
         <button type="button" role="tab" class="tab-btn" data-tab="onboard" aria-selected="false">
           Onboard Founding 25
         </button>
@@ -152,7 +155,78 @@
       </div>
     </section>
 
-    <!-- TAB 2: ONBOARD FOUNDING 25 -->
+    <!-- TAB 2: MIDDLEMAN MATCHMAKING DESK -->
+    <section id="panel-deals" class="tab-panel hidden" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Agency Middleman Desk</p>
+          <h1 class="section-title">Match Brands &amp; Creators</h1>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span id="deals-gmv-pill" class="count-pill">GMV: ₹0</span>
+          <span id="deals-commission-pill" class="rating-pill">Your Cut: ₹0</span>
+        </div>
+      </div>
+
+      <div class="campaign-layout">
+        <form id="deal-broker-form" class="card form-card" novalidate>
+          <h2 style="margin: 0 0 14px; font-family: var(--font-display); font-size: 1.15rem;">Broker New Deal</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="deal-brand" class="label">Select Brand <span class="req">*</span></label>
+              <select id="deal-brand" name="brand_name" class="select" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="deal-creator" class="label">Select Vetted Creator <span class="req">*</span></label>
+              <select id="deal-creator" name="creator_select" class="select" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="deal-budget" class="label">Total Deal Budget (₹) <span class="req">*</span></label>
+              <input id="deal-budget" name="deal_budget" type="number" min="1000" step="500" class="input" placeholder="e.g., 50000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="deal-cut" class="label">Your Agency Cut (%)</label>
+              <select id="deal-cut" name="agency_cut_percent" class="select">
+                <option value="20">20% (Standard)</option>
+                <option value="15">15% (Silver Tier)</option>
+                <option value="12">12% (Gold Tier)</option>
+                <option value="10">10% (Elite VIP)</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="deal-deliverables" class="label">Deliverables <span class="req">*</span></label>
+              <input id="deal-deliverables" name="deliverables" type="text" class="input" placeholder="e.g., 2 Instagram Reels + 3 Stories" required />
+            </div>
+          </div>
+
+          <div class="metrics-grid" style="grid-template-columns: 1fr 1fr; margin-top: 12px; margin-bottom: 0;">
+            <div class="metric-item">
+              <span class="metric-label">Your Commission</span>
+              <span id="deal-preview-fee" class="metric-value rate">₹0</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Creator Payout</span>
+              <span id="deal-preview-payout" class="metric-value">₹0</span>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" id="deal-submit-btn" class="btn btn-gold btn-block">
+              <span class="btn-label">Create Brokered Deal</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+
+        <div id="deals-pipeline-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ONBOARD FOUNDING 25 -->
     <section id="panel-onboard" class="tab-panel hidden" role="tabpanel">
       <div class="section-header">
         <div>

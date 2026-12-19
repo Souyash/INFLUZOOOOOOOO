@@ -257,6 +257,23 @@ async function initDb() {
     );
   `);
 
+  await run(`
+    CREATE TABLE IF NOT EXISTS deals (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      brand_name TEXT NOT NULL,
+      creator_name TEXT NOT NULL,
+      creator_handle TEXT NOT NULL,
+      niche TEXT NOT NULL,
+      deal_budget INTEGER NOT NULL,
+      agency_cut_percent INTEGER NOT NULL DEFAULT 20,
+      agency_fee_inr INTEGER NOT NULL,
+      creator_payout_inr INTEGER NOT NULL,
+      deliverables TEXT NOT NULL,
+      stage TEXT NOT NULL DEFAULT 'Proposed',
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+
   await seedIfEmpty();
 }
 
@@ -447,6 +464,17 @@ async function seedIfEmpty() {
          (?, 'Rhea Mukherjee', '@ballygunge_edit', 'creator', 'Festive handloom Jamdani styling on Park Street — pairing heritage weaves with contemporary gold.', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80', 'Fashion & Jewellery', '4:5', 215, 31),
          (?, 'Sayan Chakraborty', '@banglatech_sayan', 'creator', 'Testing flagship low-light camera sensors around Victoria Memorial for our Bengali tech community.', 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80', 'Tech & Gadgets', '1:1', 176, 24)`,
       [creatorId, brandId, creatorId, creatorId]
+    );
+  }
+
+  const dealCount = await get('SELECT COUNT(*) AS cnt FROM deals;');
+  if (!dealCount || dealCount.cnt === 0) {
+    await run(
+      `INSERT INTO deals (brand_name, creator_name, creator_handle, niche, deal_budget, agency_cut_percent, agency_fee_inr, creator_payout_inr, deliverables, stage)
+       VALUES
+         ('Sienna Cafe & Roastery', 'Arjun Sengupta', '@calcutta_plate', 'Food & Cafes', 45000, 20, 9000, 36000, '2 Tasting Reels + 4 Stories', 'Completed'),
+         ('Kalyani Heritage Jewels', 'Rhea Mukherjee', '@ballygunge_edit', 'Fashion & Jewellery', 80000, 15, 12000, 68000, '3 Lookbook Reels + 5 Stories', 'Active'),
+         ('GadgetBay Park Street', 'Sayan Chakraborty', '@banglatech_sayan', 'Tech & Gadgets', 60000, 15, 9000, 51000, '1 Unboxing Reel + 1 Short', 'Negotiating')`
     );
   }
 }

@@ -1022,6 +1022,166 @@ app.patch('/api/account/profile', requireAuth, async (req, res, next) => {
 });
 
 // ============================================================================
+// 9. Middleman Matchmaking Deals Pipeline (Admin Only)
+// ============================================================================
+
+const ALLOWED_DEAL_STAGES = ['Proposed', 'Negotiating', 'Active', 'Completed'];
+
+app.get('/api/my-deals', requireAuth, async (req, res, next) => {
+  try {
+    const user = await get('SELECT id, name, role, instagram_handle FROM users WHERE id = ?', [req.user.id]);
+    if (!user) {
+      return res.json({ has_ongoing_deal: false, deals: [] });
+    }
+
+    const ongoingStages = "('Proposed', 'Negotiating', 'Active')";
+    let deals = [];
+
+    if (user.role === 'brand') {
+      deals = await all(
+        `SELECT id, brand_name, creator_name, creator_handle, niche, deal_budget, deliverables, stage, created_at
+         FROM deals
+         WHERE LOWER(brand_name) = LOWER(?) AND stage IN ${ongoingStages}
+         ORDER BY id DESC`,
+        [user.name]
+      );
+    } else if (user.role === 'admin') {
+      deals = await all(
+        `SELECT id, brand_name, creator_name, creator_handle, niche, deal_budget, agency_cut_percent, agency_fee_inr, creator_payout_inr, deliverables, stage, created_at
+         FROM deals
+         WHERE stage IN ${ongoingStages}
+         ORDER BY id DESC`
+      );
+    } else {
+      deals = await all(
+        `SELECT id, brand_name, creator_name, creator_handle, niche, creator_payout_inr, deliverables, stage, created_at
+         FROM deals
+         WHERE (LOWER(creator_name) = LOWER(?) OR LOWER(creator_handle) = LOWER(?))
+           AND stage IN ${ongoingStages}
+         ORDER BY id DESC`,
+        [user.name, user.instagram_handle || '']
+      );
+    }
+
+    return res.json({
+      has_ongoing_deal: deals.length > 0,
+      deals,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.get('/api/deals', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const deals = await all(
+      `SELECT id, brand_name, creator_name, creator_handle, niche, deal_budget,
+              agency_cut_percent, agency_fee_inr, creator_payout_inr, deliverables, stage, created_at
+       FROM deals
+       ORDER BY datetime(created_at) DESC, id DESC`
+    );
+    const totalGmv = deals.reduce((s, d) => s + (Number(d.deal_budget) || 0), 0);
+    const totalCommission = deals.reduce((s, d) => s + (Number(d.agency_fee_inr) || 0), 0);
+    const completedCount = deals.filter((d) => d.stage === 'Completed').length;
+
+    return res.json({
+      deals,
+      summary: { total_gmv: totalGmv, total_commission: totalCommission, completed_count: completedCount },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.post('/api/deals', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const {
+      brand_name,
+      creator_name,
+      creator_handle,
+      niche = 'Lifestyle',
+      deal_budget,
+      agency_cut_percent = 20,
+      deliverables,
+    } = req.body || {};
+
+    const cleanBrand = String(brand_name || '').trim();
+    const cleanCreator = String(creator_name || '').trim();
+    const cleanHandle = normalizeHandle(creator_handle);
+    const cleanDeliverables = String(deliverables || '').trim();
+    const budget = Math.round(Number(deal_budget));
+    const cut = Math.min(50, Math.max(5, Math.round(Number(agency_cut_percent) || 20)));
+
+    if (!cleanBrand || !cleanCreator || !cleanHandle || !cleanDeliverables || !Number.isFinite(budget) || budget <= 0) {
+      return res.status(400).json({
+        error: 'Brand, creator, handle, deliverables, and positive deal budget are required.',
+      });
+    }
+
+    const agency_fee_inr = Math.round((budget * cut) / 100);
+    const creator_payout_inr = budget - agency_fee_inr;
+
+    const result = await run(
+      `INSERT INTO deals (brand_name, creator_name, creator_handle, niche, deal_budget, agency_cut_percent, agency_fee_inr, creator_payout_inr, deliverables, stage)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Proposed')`,
+      [cleanBrand, cleanCreator, cleanHandle, String(niche).trim(), budget, cut, agency_fee_inr, creator_payout_inr, cleanDeliverables]
+    );
+
+    const deal = await get('SELECT * FROM deals WHERE id = ?', [result.lastID]);
+    return res.status(201).json({ deal });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.patch('/api/deals/:id/stage', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const { stage } = req.body || {};
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: 'Invalid deal ID.' });
+    }
+    if (!ALLOWED_DEAL_STAGES.includes(stage)) {
+      return res.status(400).json({ error: `Stage must be one of: ${ALLOWED_DEAL_STAGES.join(', ')}.` });
+    }
+
+    const existing = await get('SELECT * FROM deals WHERE id = ?', [id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'Deal not found.' });
+    }
+
+    await run('UPDATE deals SET stage = ? WHERE id = ?', [stage, id]);
+
+    if (stage === 'Completed' && existing.stage !== 'Completed') {
+      await run('UPDATE creators SET completed_deals = completed_deals + 1 WHERE LOWER(handle) = LOWER(?)', [existing.creator_handle]);
+      await run(
+        'UPDATE brands SET completed_campaigns = completed_campaigns + 1, total_paid_inr = total_paid_inr + ? WHERE LOWER(name) = LOWER(?)',
+        [existing.deal_budget, existing.brand_name]
+      );
+      await run(
+        `INSERT INTO feed_posts (author_user_id, author_name, author_handle, author_role, caption, niche, aspect_ratio, is_success_story, brand_name, deal_value, roi_metric, creator_rating, brand_genuinity)
+         VALUES (?, ?, ?, 'creator', ?, ?, '4:5', 1, ?, ?, ?, 4.9, 96)`,
+        [
+          req.user.id,
+          existing.creator_name,
+          existing.creator_handle,
+          `Successfully completed ${existing.deliverables} for ${existing.brand_name} via Influzo Kolkata!`,
+          existing.niche,
+          existing.brand_name,
+          existing.deal_budget,
+          `${existing.deliverables} • Verified`,
+        ]
+      );
+    }
+
+    const deal = await get('SELECT * FROM deals WHERE id = ?', [id]);
+    return res.json({ deal });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// ============================================================================
 // 404 & Central Error Handler
 // ============================================================================
 

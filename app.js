@@ -128,6 +128,48 @@
     return 'vetting-pending';
   }
 
+  async function renderOngoingDealsBanner() {
+    const section = document.getElementById('active-deals-section');
+    const grid = document.getElementById('active-deals-grid');
+    const countEl = document.getElementById('active-deals-count');
+    if (!section || !grid) return;
+
+    try {
+      const res = await window.InfluzoAPI.getMyDeals();
+      const deals = res && res.has_ongoing_deal && Array.isArray(res.deals) ? res.deals : [];
+      if (!deals.length) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      if (countEl) countEl.textContent = `${deals.length} Ongoing`;
+      grid.innerHTML = deals
+        .map((d) => {
+          const amount = d.deal_budget ?? d.creator_payout_inr ?? 0;
+          const amountLabel = d.deal_budget ? 'Deal Budget' : 'Your Payout';
+          return `
+            <article class="card brief-card">
+              <div class="brief-card-top">
+                <div>
+                  <h3>${escapeHtml(d.brand_name)} &harr; ${escapeHtml(d.creator_name)}</h3>
+                  <p class="muted-text" style="margin: 2px 0 0;">${escapeHtml(d.creator_handle)} • ${escapeHtml(d.niche)}</p>
+                </div>
+                <span class="rating-pill">${escapeHtml(d.stage)}</span>
+              </div>
+              <p class="muted-text" style="margin: 0;">Deliverables: ${escapeHtml(d.deliverables)}</p>
+              <div class="metrics-grid" style="grid-template-columns: 1fr; margin-bottom: 0;">
+                <div class="metric-item"><span class="metric-label">${amountLabel}</span><span class="metric-value rate">${formatINR(amount)}</span></div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    } catch {
+      section.classList.add('hidden');
+    }
+  }
+
   function initChatMount() {
     const mount = document.getElementById('chat-mount');
     if (!mount) return;
@@ -1490,9 +1532,174 @@
     syncData().then(() => {
       renderAdminRoster();
       renderAdminBriefs();
+      initAdminDealsDesk();
       initPitchesMount('creator');
       initChatMount();
     });
+
+    function initAdminDealsDesk() {
+      const form = document.getElementById('deal-broker-form');
+      const brandSel = document.getElementById('deal-brand');
+      const creatorSel = document.getElementById('deal-creator');
+      const budgetEl = document.getElementById('deal-budget');
+      const cutEl = document.getElementById('deal-cut');
+      const feePreview = document.getElementById('deal-preview-fee');
+      const payoutPreview = document.getElementById('deal-preview-payout');
+      const listEl = document.getElementById('deals-pipeline-list');
+      const gmvPill = document.getElementById('deals-gmv-pill');
+      const commPill = document.getElementById('deals-commission-pill');
+      const submitBtn = document.getElementById('deal-submit-btn');
+      if (!form) return;
+
+      function updatePreview() {
+        const b = Math.max(0, Number(budgetEl.value) || 0);
+        const c = Number(cutEl.value) || 20;
+        const fee = Math.round((b * c) / 100);
+        feePreview.textContent = formatINR(fee);
+        payoutPreview.textContent = formatINR(b - fee);
+      }
+
+      budgetEl.addEventListener('input', updatePreview);
+      cutEl.addEventListener('change', updatePreview);
+
+      async function populateSelectors() {
+        let brandNames = state.campaigns.map((c) => c.brand_name);
+        try {
+          const bRes = await window.InfluzoAPI.getBrands();
+          if (bRes && Array.isArray(bRes.brands)) {
+            brandNames = [...new Set([...bRes.brands.map((b) => b.name), ...brandNames])];
+          }
+        } catch {
+          // Use campaign brand names
+        }
+        brandSel.innerHTML = brandNames
+          .map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`)
+          .join('');
+
+        creatorSel.innerHTML = state.creators
+          .map((c) => {
+            const handle = normalizeHandle(c.instagram_handle || c.handle);
+            const val = JSON.stringify({ name: c.name, handle, niche: c.niche });
+            return `<option value="${escapeHtml(val)}">${escapeHtml(c.name)} (${escapeHtml(handle)}) • ${escapeHtml(c.status)}</option>`;
+          })
+          .join('');
+      }
+
+      function dealBadgeClass(stage) {
+        if (stage === 'Completed') return 'vetting-vetted';
+        if (stage === 'Active') return 'rating-pill';
+        return 'vetting-pending';
+      }
+
+      function renderDeals(deals, summary = {}) {
+        gmvPill.textContent = `GMV: ${formatINR(summary.total_gmv || 0)}`;
+        commPill.textContent = `Your Cut: ${formatINR(summary.total_commission || 0)}`;
+
+        if (!deals.length) {
+          listEl.innerHTML = `<div class="card empty-state"><p class="empty-title">No brokered deals yet</p><p class="empty-subtitle">Pair a Kolkata brand and creator on the left to earn your agency cut.</p></div>`;
+          return;
+        }
+
+        listEl.innerHTML = deals
+          .map(
+            (d) => `
+            <article class="card brief-card">
+              <div class="brief-card-top">
+                <div>
+                  <h3>${escapeHtml(d.brand_name)} &harr; ${escapeHtml(d.creator_name)}</h3>
+                  <p class="muted-text" style="margin: 2px 0 0;">${escapeHtml(d.creator_handle)} • ${escapeHtml(d.niche)} • ${escapeHtml(d.deliverables)}</p>
+                </div>
+                <span class="vetting-badge ${dealBadgeClass(d.stage)}">${escapeHtml(d.stage)}</span>
+              </div>
+              <div class="metrics-grid" style="margin-bottom: 4px;">
+                <div class="metric-item"><span class="metric-label">Deal Budget</span><span class="metric-value">${formatINR(d.deal_budget)}</span></div>
+                <div class="metric-item"><span class="metric-label">Your Cut (${d.agency_cut_percent}%)</span><span class="metric-value rate">${formatINR(d.agency_fee_inr)}</span></div>
+                <div class="metric-item"><span class="metric-label">Creator Payout</span><span class="metric-value">${formatINR(d.creator_payout_inr)}</span></div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <span class="muted-text" style="font-size: 0.76rem;">Deal Stage</span>
+                <select class="select status-select" data-deal-stage-id="${escapeHtml(d.id)}">
+                  ${['Proposed', 'Negotiating', 'Active', 'Completed']
+                    .map((st) => `<option value="${st}" ${d.stage === st ? 'selected' : ''}>${st}</option>`)
+                    .join('')}
+                </select>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      async function loadDeals() {
+        try {
+          const res = await window.InfluzoAPI.getDeals();
+          renderDeals(res.deals || [], res.summary || {});
+        } catch {
+          renderDeals([], {});
+        }
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let creatorObj = {};
+        try {
+          creatorObj = JSON.parse(creatorSel.value || '{}');
+        } catch {
+          creatorObj = {};
+        }
+
+        const payload = {
+          brand_name: brandSel.value,
+          creator_name: creatorObj.name,
+          creator_handle: creatorObj.handle,
+          niche: creatorObj.niche || 'Lifestyle',
+          deal_budget: Number(budgetEl.value),
+          agency_cut_percent: Number(cutEl.value) || 20,
+          deliverables: form.deliverables.value.trim(),
+        };
+
+        if (!payload.brand_name || !payload.creator_name || !payload.deal_budget || !payload.deliverables) {
+          showToast('Complete all deal fields.', 'error');
+          return;
+        }
+
+        setButtonLoading(submitBtn, true);
+        try {
+          await window.InfluzoAPI.createDeal(payload);
+          form.reset();
+          updatePreview();
+          showToast('Brokered deal created!', 'success');
+          await loadDeals();
+        } catch (err) {
+          showToast(err.message || 'Could not create deal', 'error');
+        } finally {
+          setButtonLoading(submitBtn, false);
+        }
+      });
+
+      listEl.addEventListener('change', async (e) => {
+        const sel = e.target.closest('[data-deal-stage-id]');
+        if (!sel) return;
+        const id = sel.dataset.dealStageId;
+        const stage = sel.value;
+        try {
+          await window.InfluzoAPI.updateDealStage(id, stage);
+          showToast(
+            stage === 'Completed'
+              ? 'Deal completed! Stats & Kolkata Feed updated.'
+              : `Deal moved to ${stage}`,
+            'success'
+          );
+          await loadDeals();
+        } catch (err) {
+          showToast(err.message || 'Failed to update stage', 'error');
+        }
+      });
+
+      populateSelectors();
+      updatePreview();
+      loadDeals();
+    }
   }
 
   // =========================================================================
@@ -1771,6 +1978,7 @@
       renderBrandCreators();
       renderBrandCampaigns();
       updateEstimator();
+      renderOngoingDealsBanner();
       initPitchesMount('creator');
       initChatMount();
     });
@@ -1901,6 +2109,7 @@
       }
       renderInfluencerStatus();
       renderOpportunities();
+      renderOngoingDealsBanner();
       initPitchesMount('brand');
       initChatMount();
     });
