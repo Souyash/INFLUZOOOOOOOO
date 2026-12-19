@@ -55,10 +55,13 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f4efe4;
-  background-image: linear-gradient(135deg, #f9f5eb 0%, #efe8d8 48%, #e4ede4 100%);
+  background-color: #fafaf4;
+  background-image:
+    radial-gradient(circle at 86% 24%, rgba(197, 236, 154, 0.52) 0%, transparent 40%),
+    radial-gradient(circle at 12% 84%, rgba(203, 238, 162, 0.48) 0%, transparent 42%),
+    linear-gradient(135deg, #fbfaf3 0%, #f4f7ee 52%, #edf5e6 100%);
   background-attachment: fixed;
-  color: #143326;
+  color: #143d25;
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
@@ -117,12 +120,10 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: linear-gradient(120deg, rgba(249, 245, 235, 0.72), rgba(239, 232, 216, 0.78), rgba(228, 237, 228, 0.72));
-  background-size: 220% 220%;
-  animation: fluidShift 10s ease infinite;
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border-bottom: 1px solid rgba(20, 51, 38, 0.12);
+  background: rgba(250, 250, 244, 0.86);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(20, 61, 37, 0.08);
 }
 
 .header-inner {
@@ -161,25 +162,25 @@ body {
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #143326;
+  color: #143d25;
   text-decoration: none;
   line-height: 1;
 }
 
 .brand-accent {
-  color: #2d6a4f;
+  color: #3f9e3a;
 }
 
 .hub-pill {
   display: none;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--gold);
-  background: var(--gold-muted);
-  border: 1px solid var(--gold-border);
-  padding: 3px 9px;
+  color: #143d25;
+  background: rgba(217, 242, 180, 0.65);
+  border: 1px solid rgba(63, 158, 58, 0.25);
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
 }
 
@@ -261,7 +262,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.45);
-  color: #1e1b4b;
+  color: #143d25;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
@@ -271,7 +272,7 @@ body {
 }
 
 .tab-btn:hover {
-  color: #1d4ed8;
+  color: #143d25;
   background: rgba(255, 255, 255, 0.78);
 }
 
@@ -306,7 +307,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #9a6e12;
+  color: #3f9e3a;
 }
 
 .section-title {
@@ -315,17 +316,17 @@ body {
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #1e1b4b;
+  color: #143d25;
 }
 
 .label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #191320;
+  color: #143d25;
 }
 
 .muted-text {
-  color: #55475e;
+  color: #3f5e4d;
   font-size: 0.875rem;
 }
 
@@ -343,7 +344,7 @@ body {
 .metric-value {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #191320;
+  color: #143d25;
 }
 
 .user-pill {
@@ -355,7 +356,7 @@ body {
   background: rgba(255, 255, 255, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.9);
   font-size: 0.78rem;
-  color: #191320;
+  color: #143d25;
   max-width: 220px;
 }
 
@@ -419,13 +420,13 @@ body {
    ========================================================================== */
 
 .card {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(20, 61, 37, 0.11);
   border-radius: var(--radius-md);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
-  color: #191320;
-  box-shadow: 0 14px 36px rgba(45, 24, 52, 0.09);
+  color: #143d25;
+  box-shadow: 0 14px 36px rgba(20, 61, 37, 0.07);
 }
 
 .btn {
@@ -544,14 +545,14 @@ body {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.55);
-  color: #1e1b4b;
+  color: #143d25;
   cursor: pointer;
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(45, 24, 52, 0.1);
   transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease;
 }
 
 .icon-btn:hover {
-  color: #1d4ed8;
+  color: #143d25;
   background: rgba(255, 255, 255, 0.88);
   transform: scale(1.06);
 }
@@ -562,7 +563,7 @@ body {
   width: 100%;
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.72);
-  color: #191320;
+  color: #143d25;
   border: 1px solid rgba(29, 22, 36, 0.16);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
@@ -572,7 +573,7 @@ body {
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #6b5e74;
+  color: #587564;
 }
 
 .input:focus,
@@ -580,7 +581,7 @@ body {
 .textarea:focus {
   outline: none;
   background: rgba(255, 255, 255, 0.94);
-  border-color: #2563eb;
+  border-color: #2d6a4f;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
@@ -821,15 +822,15 @@ body {
 .label {
   font-size: 0.84rem;
   font-weight: 700;
-  color: #1e1b4b;
+  color: #143d25;
 }
 
 .label .req {
-  color: #be185d;
+  color: #3f9e3a;
 }
 
 .label .muted {
-  color: #55475e;
+  color: #3f5e4d;
   font-weight: 500;
 }
 
@@ -855,7 +856,7 @@ body {
   margin-bottom: 8px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #1e1b4b;
+  color: #143d25;
 }
 
 .qna-progress-track {
@@ -888,13 +889,13 @@ body {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
-  color: #1e1b4b;
+  color: #143d25;
 }
 
 .qna-hint {
   margin: 0 0 18px;
   font-size: 0.86rem;
-  color: #55475e;
+  color: #3f5e4d;
 }
 
 @keyframes qnaFadeIn {
@@ -914,7 +915,7 @@ body {
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.78);
   background: rgba(255, 255, 255, 0.56);
-  color: #1e1b4b;
+  color: #143d25;
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
@@ -946,7 +947,7 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
-  color: #191320;
+  color: #143d25;
 }
 
 .footer-grid {
@@ -963,7 +964,7 @@ body {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #9a6e12;
+  color: #3f9e3a;
 }
 
 .footer-links {
@@ -976,7 +977,7 @@ body {
 }
 
 .footer-links a {
-  color: #4b3d52;
+  color: #355240;
   text-decoration: none;
   font-size: 0.86rem;
   font-weight: 600;
@@ -984,7 +985,7 @@ body {
 }
 
 .footer-links a:hover {
-  color: #1d4ed8;
+  color: #143d25;
 }
 
 .footer-bottom {
@@ -995,7 +996,7 @@ body {
   gap: 10px;
   padding-top: 18px;
   font-size: 0.78rem;
-  color: #55475e;
+  color: #3f5e4d;
 }
 
 @media (min-width: 720px) {
@@ -1269,7 +1270,7 @@ body {
 .portal-card h2,
 .card h2,
 .card h3 {
-  color: #191320;
+  color: #143d25;
 }
 
 .kpi-label,
@@ -1279,13 +1280,13 @@ body {
 .portal-card p,
 .portal-list,
 .metric-label {
-  color: #55475e;
+  color: #3f5e4d;
 }
 
 .gold-text,
 .metric-value.rate,
 .creator-handle {
-  color: #a17415;
+  color: #2d6a4f;
 }
 
 .tag,
@@ -1406,9 +1407,9 @@ body {
   gap: 6px;
   padding: 6px 7px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  animation: navDockFloat 4.5s ease-in-out infinite;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(20, 61, 37, 0.1);
+  box-shadow: 0 12px 30px rgba(20, 61, 37, 0.08);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
 }
@@ -1496,7 +1497,7 @@ body {
 
 .user-pill .btn-ghost {
   background: rgba(255, 255, 255, 0.85);
-  color: #be185d;
+  color: #3f9e3a;
   border-color: rgba(190, 24, 93, 0.25);
   font-weight: 700;
 }
@@ -1722,7 +1723,7 @@ body {
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: #4b3d52;
+  color: #355240;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 700;
@@ -2290,7 +2291,7 @@ body[data-page="landing"] .main-content > section > div > .muted-text {
 }
 
 body[data-page="landing"] .main-content > section > .section-header .eyebrow {
-  color: #9a6e12;
+  color: #3f9e3a;
 }
 
 body[data-page="landing"] .audience-switch {
@@ -2612,19 +2613,19 @@ body[data-page="landing"] .kpi-sub,
 body[data-page="landing"] .portal-card p,
 body[data-page="landing"] .portal-list,
 body[data-page="landing"] .card .muted-text {
-  color: #55475e;
+  color: #3f5e4d;
 }
 
 body[data-page="landing"] .kpi-value,
 body[data-page="landing"] .portal-card h2,
 body[data-page="landing"] .card h2,
 body[data-page="landing"] .card h3 {
-  color: #191320;
+  color: #143d25;
 }
 
 body[data-page="landing"] .kpi-value.gold-text,
 body[data-page="landing"] .card .gold-text {
-  color: #a17415;
+  color: #2d6a4f;
 }
 
 body[data-page="landing"] .tag,
@@ -2934,9 +2935,9 @@ body[data-page="landing"] .activity-item {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--gold-muted);
-  border: 1px solid var(--gold-border);
-  color: var(--gold);
+  background: rgba(217, 242, 180, 0.72);
+  border: 1px solid rgba(63, 158, 58, 0.35);
+  color: #143d25;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.85rem;
@@ -3019,27 +3020,27 @@ body[data-page="landing"] .activity-item {
   min-height: 38px;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.56);
-  color: #1e1b4b;
+  border: 1px solid rgba(20, 61, 37, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: #143d25;
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(45, 24, 52, 0.08);
+  box-shadow: 0 4px 12px rgba(20, 61, 37, 0.08);
   transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 
 .ig-action-btn:hover {
-  background: rgba(255, 255, 255, 0.9);
+  background: #ffffff;
   transform: translateY(-1px) scale(1.03);
 }
 
 .ig-action-btn.liked {
-  color: #ffffff;
-  background: linear-gradient(135deg, #ec4899, #be185d);
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(190, 24, 93, 0.35);
+  color: #fafaf4;
+  background: linear-gradient(135deg, #3f9e3a, #143d25);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 16px rgba(20, 61, 37, 0.28);
 }
 
 .ig-caption-wrap {
