@@ -662,12 +662,26 @@
     if (!slot) return;
     const user = getSession();
     const navLinks = document.querySelector('.nav-links');
-    if (navLinks && user && user.role === 'admin' && !navLinks.querySelector('a[href="./admin.html"]')) {
-      const adminLink = document.createElement('a');
-      adminLink.href = './admin.html';
-      adminLink.className = 'nav-link';
-      adminLink.textContent = 'Admin';
-      navLinks.appendChild(adminLink);
+    if (navLinks && user) {
+      const role = user.role;
+      const brandLink = navLinks.querySelector('a[href="./brand.html"]');
+      const infLink = navLinks.querySelector('a[href="./influencer.html"]');
+      const connectLink = navLinks.querySelector('a[href="./connect.html"]');
+
+      if (role === 'brand') {
+        if (infLink) infLink.classList.add('hidden');
+      } else if (role === 'creator' || role === 'influencer') {
+        if (brandLink) brandLink.classList.add('hidden');
+        if (connectLink) connectLink.classList.add('hidden');
+      }
+
+      if (role === 'admin' && !navLinks.querySelector('a[href="./admin.html"]')) {
+        const adminLink = document.createElement('a');
+        adminLink.href = './admin.html';
+        adminLink.className = 'nav-link';
+        adminLink.textContent = 'Admin';
+        navLinks.appendChild(adminLink);
+      }
     }
     if (!user) {
       slot.innerHTML = `<a href="./auth.html" class="btn btn-gold btn-sm">Login / Sign Up</a>`;
@@ -705,7 +719,10 @@
   function enforcePortalAuthGate(pageName) {
     const session = getSession();
     if (session && session.email) {
-      if (pageName === 'admin' && session.role !== 'admin') {
+      const role = session.role;
+      const isCreatorRole = role === 'creator' || role === 'influencer';
+
+      if (pageName === 'admin' && role !== 'admin') {
         const mainEl = document.querySelector('main');
         if (mainEl) {
           mainEl.innerHTML = `
@@ -717,9 +734,42 @@
             </section>
           `;
         }
-        setTimeout(() => redirectByRole(session.role), 600);
+        setTimeout(() => redirectByRole(role), 600);
         return false;
       }
+
+      if (pageName === 'influencer' && role === 'brand') {
+        const mainEl = document.querySelector('main');
+        if (mainEl) {
+          mainEl.innerHTML = `
+            <section class="card" style="max-width: 480px; margin: 48px auto; padding: 28px; text-align: center;">
+              <p class="eyebrow">Creator-Only Portal</p>
+              <h1 class="section-title" style="margin-bottom: 8px;">Brand Account Detected</h1>
+              <p class="muted-text" style="margin-bottom: 20px;">You are signed in as a Brand. Redirecting you to the Brand Portal.</p>
+              <a href="./brand.html" class="btn btn-gold btn-block">Go to Brand Portal</a>
+            </section>
+          `;
+        }
+        setTimeout(() => { window.location.replace('./brand.html'); }, 600);
+        return false;
+      }
+
+      if (pageName === 'brand' && isCreatorRole) {
+        const mainEl = document.querySelector('main');
+        if (mainEl) {
+          mainEl.innerHTML = `
+            <section class="card" style="max-width: 480px; margin: 48px auto; padding: 28px; text-align: center;">
+              <p class="eyebrow">Brand-Only Portal</p>
+              <h1 class="section-title" style="margin-bottom: 8px;">Creator Account Detected</h1>
+              <p class="muted-text" style="margin-bottom: 20px;">You are signed in as a Creator. Redirecting you to the Influencer Portal.</p>
+              <a href="./influencer.html" class="btn btn-gold btn-block">Go to Influencer Portal</a>
+            </section>
+          `;
+        }
+        setTimeout(() => { window.location.replace('./influencer.html'); }, 600);
+        return false;
+      }
+
       return true;
     }
 
