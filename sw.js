@@ -1,10 +1,11 @@
-const CACHE_NAME = 'influzo-shell-v5';
+const CACHE_NAME = 'influzo-shell-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './auth.html',
   './feed.html',
   './publish.html',
+  './connect.html',
   './account.html',
   './admin.html',
   './brand.html',

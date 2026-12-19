@@ -274,6 +274,21 @@ async function initDb() {
     );
   `);
 
+  await run(`
+    CREATE TABLE IF NOT EXISTS brand_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      brand_name TEXT NOT NULL,
+      contact_email TEXT NOT NULL,
+      collab_goal TEXT NOT NULL,
+      target_reach TEXT NOT NULL,
+      budget_inr INTEGER NOT NULL,
+      niche TEXT NOT NULL,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'New Inquiry',
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+
   await seedIfEmpty();
 }
 

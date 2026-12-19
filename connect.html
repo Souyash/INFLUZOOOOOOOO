@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3c4e3" />
+  <title>INFLUZO — Connect &amp; Request a Collab</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="connect">
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Influzo Home">
+          INFLU<span class="brand-accent">ZO</span>
+        </a>
+        <span class="hub-pill">Direct Concierge</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./feed.html" class="nav-link">Feed</a>
+        <a href="./publish.html" class="nav-link">Publish</a>
+        <a href="./brand.html" class="nav-link">Brands</a>
+        <a href="./influencer.html" class="nav-link">Influencers</a>
+        <a href="./connect.html" class="nav-link active">Connect</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="api-status-badge" class="status-badge status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <div id="auth-header-slot">
+          <a href="./auth.html" class="btn btn-gold btn-sm">Login / Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="kinetic-hero" style="padding: 18px 0 26px;">
+      <div class="audience-switch" style="margin-bottom: 14px;">
+        <span class="audience-pill active">✨ Direct Brand-to-Influzo Desk</span>
+      </div>
+      <h1 class="kinetic-title" style="font-size: clamp(2rem, 4.8vw, 3.3rem); max-width: 22ch;">
+        Tell <span class="editorial-italic gold-text">Influzo</span> What You <span class="editorial-italic">Need.</span>
+      </h1>
+      <p class="kinetic-sub">
+        Drop your targeted reach, collab budget, and campaign vibe — our specialized Kolkata middleman team will handpick creators and make it happen.
+      </p>
+    </section>
+
+    <div class="campaign-layout">
+      <form id="connect-form" class="card form-card" novalidate>
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label class="label">1. Pick Your Collab Vibe <span class="req">*</span></label>
+            <div class="genz-chip-group" id="connect-goal-chips">
+              <button type="button" class="genz-chip active" data-goal="Viral Instagram Reels">🎬 Viral Reels</button>
+              <button type="button" class="genz-chip" data-goal="Cafe / Store Visit">☕ Store / Cafe Visit</button>
+              <button type="button" class="genz-chip" data-goal="Product Unboxing &amp; Review">📦 Product Review</button>
+              <button type="button" class="genz-chip" data-goal="Launch Event Coverage">🎉 Launch Event</button>
+              <button type="button" class="genz-chip" data-goal="Full Month Creator Campaign">🚀 Full Campaign</button>
+            </div>
+            <input type="hidden" id="connect-goal" name="collab_goal" value="Viral Instagram Reels" />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label class="label">2. Targeted Reach / Views <span class="req">*</span></label>
+            <div class="genz-chip-group" id="connect-reach-chips">
+              <button type="button" class="genz-chip" data-reach="25K+ Views">25K+ Views</button>
+              <button type="button" class="genz-chip active" data-reach="100K+ Views">100K+ Views</button>
+              <button type="button" class="genz-chip" data-reach="250K+ Views">250K+ Views</button>
+              <button type="button" class="genz-chip" data-reach="500K+ Views">500K+ Views</button>
+              <button type="button" class="genz-chip" data-reach="1M+ Viral Reach">1M+ Viral</button>
+            </div>
+            <input id="connect-reach" name="target_reach" type="text" class="input" style="margin-top: 8px;" value="100K+ Views" placeholder="Or type custom target reach…" required />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label class="label">3. Amount / Budget for This Collab (₹) <span class="req">*</span></label>
+            <div class="genz-chip-group" id="connect-budget-chips">
+              <button type="button" class="genz-chip" data-budget="15000">₹15,000</button>
+              <button type="button" class="genz-chip active" data-budget="30000">₹30,000</button>
+              <button type="button" class="genz-chip" data-budget="50000">₹50,000</button>
+              <button type="button" class="genz-chip" data-budget="100000">₹1,00,000+</button>
+            </div>
+            <input id="connect-budget" name="budget_inr" type="number" min="1000" step="500" class="input" style="margin-top: 8px;" value="30000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="connect-brand" class="label">Brand Name <span class="req">*</span></label>
+            <input id="connect-brand" name="brand_name" type="text" class="input" placeholder="e.g., Sienna Cafe" required />
+          </div>
+
+          <div class="form-group">
+            <label for="connect-email" class="label">Contact Email <span class="req">*</span></label>
+            <input id="connect-email" name="contact_email" type="email" class="input" placeholder="you@brand.in" required />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="connect-niche" class="label">Target Niche</label>
+            <select id="connect-niche" name="niche" class="select">
+              <option value="Food & Cafes">Food &amp; Cafes</option>
+              <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+              <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="connect-message" class="label">Tell Influzo What You Want to Achieve <span class="req">*</span></label>
+            <textarea id="connect-message" name="message" rows="3" class="textarea" placeholder="Tell us your product, timeline, city area (e.g. Park Street / Salt Lake), and what success looks like…" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" id="connect-submit-btn" class="btn btn-gold btn-block">
+            <span class="btn-label">Send Direct Request to Influzo &rarr;</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Gen Z Concierge Preview & Confirmation -->
+      <aside class="estimator-column">
+        <div class="card estimator-card">
+          <p class="eyebrow">Live Collab Brief</p>
+          <h2 style="margin: 0 0 14px; font-family: var(--font-display); font-size: 1.2rem;">Your Request Summary</h2>
+          <dl class="breakdown-list">
+            <div class="breakdown-row">
+              <dt>Collab Vibe</dt>
+              <dd id="sum-goal">Viral Instagram Reels</dd>
+            </div>
+            <div class="breakdown-row">
+              <dt>Target Reach</dt>
+              <dd id="sum-reach" class="gold-text">100K+ Views</dd>
+            </div>
+            <div class="breakdown-divider"></div>
+            <div class="breakdown-row breakdown-total">
+              <dt>Collab Budget</dt>
+              <dd id="sum-budget" class="gold-text">₹30,000</dd>
+            </div>
+          </dl>
+          <p class="estimator-note">
+            No spam, no middleman guesswork — Influzo's Kolkata team reviews your request and pitches matched, vetted creators directly.
+          </p>
+        </div>
+
+        <div id="connect-confirmation" class="card confirmation-card hidden" aria-live="polite">
+          <div class="confirmation-badge">Request Received ✓</div>
+          <h3 id="connect-confirm-title">Influzo Is On It!</h3>
+          <p id="connect-confirm-meta" class="confirm-meta"></p>
+          <button type="button" id="connect-another-btn" class="btn btn-outline-gold btn-sm">Send Another Request</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

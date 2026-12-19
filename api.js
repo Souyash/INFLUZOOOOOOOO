@@ -321,6 +321,23 @@ async function createDeal(payload) {
 }
 
 /**
+ * POST /api/connect (Direct Brand-to-Influzo request)
+ */
+async function submitConnectRequest(payload) {
+  return apiRequest('/connect', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * GET /api/connect (Admin only)
+ */
+async function getConnectRequests() {
+  return apiRequest('/connect', { method: 'GET' });
+}
+
+/**
  * PATCH /api/deals/:id/stage
  */
 async function updateDealStage(id, stage) {
@@ -362,6 +379,8 @@ window.InfluzoAPI = {
   getDeals,
   createDeal,
   updateDealStage,
+  submitConnectRequest,
+  getConnectRequests,
   login,
   signup,
 };

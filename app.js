@@ -1509,12 +1509,40 @@
         .join('');
     }
 
-    function renderAdminBriefs() {
+    async function renderAdminBriefs() {
       const grid = document.getElementById('admin-briefs-grid');
       if (!grid) return;
-      grid.innerHTML = state.campaigns
-        .map(
-          (b) => `
+
+      let directRequests = [];
+      try {
+        const res = await window.InfluzoAPI.getConnectRequests();
+        directRequests = res.requests || [];
+      } catch {
+        directRequests = [];
+      }
+
+      const requestCards = directRequests.map(
+        (r) => `
+          <article class="card brief-card" style="border-color: var(--gold-border);">
+            <div class="brief-card-top">
+              <div>
+                <span class="rating-pill" style="margin-bottom: 6px; display: inline-flex;">Direct Concierge Request</span>
+                <h3>${escapeHtml(r.brand_name)}</h3>
+                <p class="muted-text" style="margin: 2px 0 0;">${escapeHtml(r.contact_email)} • ${escapeHtml(r.collab_goal)}</p>
+              </div>
+              <span class="tag">${escapeHtml(r.niche)}</span>
+            </div>
+            <p class="muted-text">${escapeHtml(r.message)}</p>
+            <div class="metrics-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 0;">
+              <div class="metric-item"><span class="metric-label">Target Reach</span><span class="metric-value">${escapeHtml(r.target_reach)}</span></div>
+              <div class="metric-item"><span class="metric-label">Collab Budget</span><span class="metric-value rate">${formatINR(r.budget_inr)}</span></div>
+            </div>
+          </article>
+        `
+      );
+
+      const briefCards = state.campaigns.map(
+        (b) => `
           <article class="card brief-card">
             <div class="brief-card-top">
               <div>
@@ -1530,8 +1558,9 @@
             </div>
           </article>
         `
-        )
-        .join('');
+      );
+
+      grid.innerHTML = [...requestCards, ...briefCards].join('');
     }
 
     setupTabs();
@@ -2669,6 +2698,108 @@
   }
 
   // =========================================================================
+  // PAGE 9: DIRECT CONCIERGE ("CONNECT WITH INFLUZO")
+  // =========================================================================
+
+  function initConnectPage() {
+    const form = document.getElementById('connect-form');
+    if (!form) return;
+
+    const goalInput = document.getElementById('connect-goal');
+    const reachInput = document.getElementById('connect-reach');
+    const budgetInput = document.getElementById('connect-budget');
+    const sumGoal = document.getElementById('sum-goal');
+    const sumReach = document.getElementById('sum-reach');
+    const sumBudget = document.getElementById('sum-budget');
+    const submitBtn = document.getElementById('connect-submit-btn');
+    const confirmCard = document.getElementById('connect-confirmation');
+    const confirmTitle = document.getElementById('connect-confirm-title');
+    const confirmMeta = document.getElementById('connect-confirm-meta');
+    const anotherBtn = document.getElementById('connect-another-btn');
+
+    function updateSummary() {
+      if (sumGoal) sumGoal.textContent = goalInput.value || 'Custom Collab';
+      if (sumReach) sumReach.textContent = reachInput.value || 'Custom Reach';
+      if (sumBudget) sumBudget.textContent = formatINR(Number(budgetInput.value) || 0);
+    }
+
+    document.querySelectorAll('#connect-goal-chips .genz-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#connect-goal-chips .genz-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        goalInput.value = btn.dataset.goal;
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll('#connect-reach-chips .genz-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#connect-reach-chips .genz-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        reachInput.value = btn.dataset.reach;
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll('#connect-budget-chips .genz-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#connect-budget-chips .genz-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        budgetInput.value = btn.dataset.budget;
+        updateSummary();
+      });
+    });
+
+    reachInput.addEventListener('input', updateSummary);
+    budgetInput.addEventListener('input', updateSummary);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        brand_name: form.brand_name.value.trim(),
+        contact_email: form.contact_email.value.trim(),
+        collab_goal: goalInput.value.trim(),
+        target_reach: reachInput.value.trim(),
+        budget_inr: Number(budgetInput.value),
+        niche: form.niche.value,
+        message: form.message.value.trim(),
+      };
+
+      if (!payload.brand_name || !payload.contact_email.includes('@') || !payload.target_reach || !payload.budget_inr || !payload.message) {
+        showToast('Please complete your brand name, email, reach, budget, and message.', 'error');
+        return;
+      }
+
+      setButtonLoading(submitBtn, true);
+      try {
+        await window.InfluzoAPI.submitConnectRequest(payload);
+        showToast('Request sent to Influzo Kolkata team!', 'success');
+        confirmTitle.textContent = `${payload.brand_name} — Request Received`;
+        confirmMeta.textContent = `${payload.collab_goal} • ${payload.target_reach} • ${formatINR(payload.budget_inr)}`;
+        confirmCard.classList.remove('hidden');
+        form.reset();
+        goalInput.value = 'Viral Instagram Reels';
+        reachInput.value = '100K+ Views';
+        budgetInput.value = '30000';
+        updateSummary();
+      } catch (err) {
+        showToast(err.message || 'Could not send request. Please try again.', 'error');
+      } finally {
+        setButtonLoading(submitBtn, false);
+      }
+    });
+
+    if (anotherBtn) {
+      anotherBtn.addEventListener('click', () => {
+        confirmCard.classList.add('hidden');
+        form.brand_name.focus();
+      });
+    }
+
+    updateSummary();
+  }
+
+  // =========================================================================
   // Bootstrap
   // =========================================================================
 
@@ -2690,6 +2821,7 @@
     const page = document.body.dataset.page;
     if (page === 'landing') initLandingPage();
     else if (page === 'auth') initAuthPage();
+    else if (page === 'connect') initConnectPage();
     else if (page === 'feed') {
       if (enforcePortalAuthGate('feed')) initFeedPage();
     } else if (page === 'publish') {

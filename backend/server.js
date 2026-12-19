@@ -1182,6 +1182,61 @@ app.patch('/api/deals/:id/stage', requireAuth, requireAdmin, async (req, res, ne
 });
 
 // ============================================================================
+// 10. Direct Brand Concierge Requests ("Connect with Influzo")
+// ============================================================================
+
+app.post('/api/connect', async (req, res, next) => {
+  try {
+    const {
+      brand_name,
+      contact_email,
+      collab_goal,
+      target_reach,
+      budget_inr,
+      niche = 'Lifestyle',
+      message,
+    } = req.body || {};
+
+    const cleanBrand = String(brand_name || '').trim();
+    const cleanEmail = String(contact_email || '').trim().toLowerCase();
+    const cleanGoal = String(collab_goal || '').trim();
+    const cleanReach = String(target_reach || '').trim();
+    const cleanMessage = String(message || '').trim();
+    const budget = Math.round(Number(budget_inr));
+
+    if (!cleanBrand || !cleanEmail.includes('@') || !cleanGoal || !cleanReach || !cleanMessage || !Number.isFinite(budget) || budget <= 0) {
+      return res.status(400).json({
+        error: 'Please fill in brand name, email, collab goal, targeted reach, budget, and message.',
+      });
+    }
+
+    const result = await run(
+      `INSERT INTO brand_requests (brand_name, contact_email, collab_goal, target_reach, budget_inr, niche, message, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'New Inquiry')`,
+      [cleanBrand, cleanEmail, cleanGoal, cleanReach, budget, String(niche).trim(), cleanMessage]
+    );
+
+    const request = await get('SELECT * FROM brand_requests WHERE id = ?', [result.lastID]);
+    return res.status(201).json({ request });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.get('/api/connect', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const requests = await all(
+      `SELECT id, brand_name, contact_email, collab_goal, target_reach, budget_inr, niche, message, status, created_at
+       FROM brand_requests
+       ORDER BY datetime(created_at) DESC, id DESC`
+    );
+    return res.json({ requests });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// ============================================================================
 // 404 & Central Error Handler
 // ============================================================================
 
