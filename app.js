@@ -2853,9 +2853,66 @@
   // Bootstrap
   // =========================================================================
 
+  function renderFooter() {
+    if (document.querySelector('.app-footer')) return;
+    const footer = document.createElement('footer');
+    footer.className = 'app-footer';
+    footer.setAttribute('role', 'contentinfo');
+    footer.innerHTML = `
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="./index.html" class="brand-logo" style="display: inline-block; margin-bottom: 10px;">
+              INFLU<span class="brand-accent">ZO</span>
+            </a>
+            <p class="muted-text" style="margin: 0 0 12px; max-width: 34ch;">
+              Kolkata's specialized creator-brand matchmaking middleman. Vetted Founding 25 talent, curated pitches, and transparent agency milestones.
+            </p>
+            <span class="tag">Kolkata Hub • Version Zero</span>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Platform</h3>
+            <ul class="footer-links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./feed.html">Kolkata Feed</a></li>
+              <li><a href="./publish.html">Publish &amp; Milestones</a></li>
+              <li><a href="./connect.html">Connect Concierge</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Portals</h3>
+            <ul class="footer-links">
+              <li><a href="./brand.html">Brand Portal</a></li>
+              <li><a href="./influencer.html">Influencer Portal</a></li>
+              <li><a href="./account.html">My Account</a></li>
+              <li><a href="./auth.html">Login / Sign Up</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Direct Desk</h3>
+            <p class="muted-text" style="margin: 0 0 10px; font-size: 0.84rem;">
+              Need a custom campaign or creator match in Kolkata?
+            </p>
+            <a href="./connect.html" class="btn btn-gold btn-sm">Request a Collab &rarr;</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 INFLUZO Kolkata. All rights reserved.</span>
+          <span>Agency-Moderated • Phone-Protected Chat &amp; Pitches</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(footer);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     setupPWA();
     renderAuthHeader();
+    renderFooter();
     initQnaForms();
 
     const retryBtn = document.getElementById('retry-api-btn');
