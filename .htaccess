@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Block direct HTTP access to sensitive config & schema files
+<FilesMatch "^(config\.php|config\.php\.example|schema\.sql|render\.yaml)$">
+  Require all denied
+</FilesMatch>
+
+# Route all /api/* requests to api.php
+RewriteCond %{REQUEST_URI} ^/api(/.*)?$ [NC]
+RewriteRule ^api(/.*)?$ api.php [QSA,L]

@@ -1,2 +1,7 @@
 backend/
 render.yaml
+api.php
+config.php
+config.php.example
+schema.sql
+.htaccess
