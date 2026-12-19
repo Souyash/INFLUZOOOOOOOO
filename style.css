@@ -2393,18 +2393,19 @@ body[data-page="landing"] .mosaic-chip:nth-child(6) { background: #f7f1e3; }
 
 .brush-underline {
   position: relative;
+  padding-bottom: 4px;
 }
 
 .brush-underline::after {
   content: "";
   position: absolute;
-  left: -4%;
-  right: -4%;
-  bottom: 2px;
-  height: 6px;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 4px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #65c454, #3f9e3a);
-  transform: rotate(-1.5deg);
+  background: linear-gradient(90deg, #65c454, #15803d);
+  transform: rotate(-1deg);
 }
 
 .fz-hero-sub {
