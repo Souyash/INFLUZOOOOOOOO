@@ -9,9 +9,81 @@
   <meta name="apple-mobile-web-app-title" content="Fluenzly" />
   <meta
     name="description"
-    content="Fluenzly — Kolkata's agency-led influencer marketing & creator-brand matchmaking platform."
+    content="Fluenzly (fluenzly.in) is Kolkata's #1 agency-led influencer marketing & creator-brand matchmaking platform. Connect with vetted Bengali, Hindi & English creators, calculate transparent campaign ROI, and unlock milestone agency fee cuts."
   />
-  <title>FLUENZLY — Kolkata Creator &amp; Brand Matchmaking</title>
+  <meta
+    name="keywords"
+    content="influencer marketing Kolkata, creator brand matchmaking, Kolkata influencers, micro influencer agency India, brand collaborations Kolkata, Instagram reel marketing, Fluenzly"
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://fluenzly.in/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FLUENZLY" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://fluenzly.in/" />
+  <meta property="og:title" content="FLUENZLY — #1 Influencer Marketing &amp; Creator Matchmaking in Kolkata" />
+  <meta
+    property="og:description"
+    content="Connect your brand with vetted Kolkata creators. Transparent 20% to 10% milestone agency cuts, verified engagement, and end-to-end deal brokering."
+  />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FLUENZLY — Kolkata Influencer Marketing &amp; Brand Matchmaking" />
+  <meta
+    name="twitter:description"
+    content="Kolkata's specialized marketing middleman for creators and brands. Verified deals, live ROI estimates, and milestone fee cuts."
+  />
+
+  <title>FLUENZLY — #1 Influencer Marketing &amp; Creator Matchmaking in Kolkata</title>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "name": "FLUENZLY",
+          "url": "https://fluenzly.in/",
+          "areaServed": {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          "description": "Agency-led influencer marketing and creator-brand matchmaking platform in Kolkata, India with transparent milestone fee cuts and vetted talent.",
+          "serviceType": "Influencer Marketing Agency"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does Fluenzly match brands with Kolkata influencers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Fluenzly vets creators across Food & Cafes, Fashion & Jewellery, Tech & Gadgets, and Lifestyle in Kolkata, then brokers targeted pitches and deliverables between brands and verified creators."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do Fluenzly milestone agency cuts work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Standard agency fees start at 20% and automatically drop to 15%, 12%, and 10% Elite VIP as creators and brands complete verified campaign milestones."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can a brand launch an influencer campaign in Kolkata?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Brands can submit their target reach, niche, and budget through the Connect page or Brand Portal, and Fluenzly's team curates vetted creator matches within 24 hours."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 
   <link id="pwa-manifest" rel="manifest" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -152,8 +224,8 @@
           </div>
         </div>
 
-        <div class="fz-glass-phone-wrap" aria-label="Fluenzly Live Match Showcase">
-          <div class="fz-glass-phone">
+        <div id="fz-phone-wrap" class="fz-glass-phone-wrap" aria-label="Fluenzly Live Match Showcase">
+          <div id="fz-glass-phone" class="fz-glass-phone">
             <div class="fz-glass-phone-bezel">
               <div class="fz-glass-phone-notch">
                 <span class="fz-glass-speaker"></span>
@@ -166,8 +238,9 @@
                 </div>
 
                 <!-- Centered Framed Creator Media Card -->
-                <div class="fz-glass-media-frame">
+                <div id="fz-phone-media-frame" class="fz-glass-media-frame">
                   <img
+                    id="fz-phone-img"
                     src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80"
                     alt="Kolkata creator recording campaign reel"
                     class="fz-glass-media-img"
@@ -175,20 +248,20 @@
                 </div>
 
                 <div class="fz-glass-deal-caption">
-                  <strong>Sienna Cafe &times; @calcutta_plate</strong>
-                  <span>2 Reels &bull; ₹45,000</span>
+                  <strong id="fz-phone-title">Sienna Cafe &times; @calcutta_plate</strong>
+                  <span id="fz-phone-meta">2 Reels &bull; ₹45,000</span>
                 </div>
 
                 <!-- Overflowing Scrubber Bar -->
                 <div class="fz-glass-scrubber" aria-hidden="true">
-                  <span class="fz-glass-scrubber-fill"></span>
+                  <span id="fz-phone-scrubber-fill" class="fz-glass-scrubber-fill"></span>
                 </div>
 
                 <!-- Bottom Playback Controls -->
-                <div class="fz-glass-controls" aria-hidden="true">
-                  <span class="fz-ctrl-btn">&#9664;</span>
-                  <span class="fz-ctrl-btn fz-ctrl-pause">&#10074;&#10074;</span>
-                  <span class="fz-ctrl-btn">&#9654;</span>
+                <div class="fz-glass-controls">
+                  <button id="fz-phone-prev" type="button" class="fz-ctrl-btn" aria-label="Previous featured match">&#9664;</button>
+                  <button id="fz-phone-toggle" type="button" class="fz-ctrl-btn fz-ctrl-pause" aria-label="Pause featured match showcase">&#10074;&#10074;</button>
+                  <button id="fz-phone-next" type="button" class="fz-ctrl-btn" aria-label="Next featured match">&#9654;</button>
                 </div>
               </div>
             </div>
@@ -419,7 +492,67 @@
       </div>
       <div id="landing-featured-grid" class="roster-grid"></div>
     </section>
+
+    <!-- Influencer Marketing FAQ (SEO & Trust) -->
+    <section class="fz-faq-section" aria-label="Influencer Marketing Frequently Asked Questions">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Kolkata Influencer Marketing Guide</p>
+          <h2 class="section-title">Why Top Brands Choose <span class="editorial-italic gold-text">Fluenzly</span></h2>
+        </div>
+      </div>
+
+      <div class="fz-faq-grid">
+        <article class="card fz-faq-item">
+          <button type="button" class="fz-faq-q" aria-expanded="true">
+            <span>How does Fluenzly vet Kolkata creators for brand ROI?</span>
+            <span class="fz-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fz-faq-a">
+            Every Founding 25 creator is manually reviewed for authentic local audience reach, average reel views, Bengali/Hindi/English content quality, and transparent per-reel pricing before going live.
+          </div>
+        </article>
+
+        <article class="card fz-faq-item">
+          <button type="button" class="fz-faq-q" aria-expanded="false">
+            <span>How do the 20% to 10% milestone agency fee cuts work?</span>
+            <span class="fz-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fz-faq-a">
+            Deals start at a transparent 20% agency management fee and automatically drop to 15%, 12%, and 10% Elite VIP as you hit verified campaign milestones on Fluenzly.
+          </div>
+        </article>
+
+        <article class="card fz-faq-item">
+          <button type="button" class="fz-faq-q" aria-expanded="false">
+            <span>Can brands request custom influencer campaigns without cold outreach?</span>
+            <span class="fz-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fz-faq-a">
+            Yes. Share your target niche, reach goal, and budget on our <a href="./connect.html" class="gold-text" style="font-weight: 700;">Connect</a> page — our Kolkata matchmaking team handles creator pitching, negotiation, and delivery tracking end-to-end.
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="fz-footer" role="contentinfo">
+    <div class="container fz-footer-inner">
+      <div>
+        <div class="brand-logo" style="font-size: 1.2rem;">FLUENZ<span class="brand-accent">LY</span></div>
+        <p class="muted-text" style="margin: 6px 0 0; font-size: 0.85rem;">
+          fluenzly.in &bull; Kolkata's Agency-Led Influencer Marketing &amp; Matchmaking Hub.
+        </p>
+      </div>
+      <div class="fz-footer-links">
+        <a href="./feed.html">Feed</a>
+        <a href="./brand.html">For Brands</a>
+        <a href="./influencer.html">For Creators</a>
+        <a href="./connect.html">Connect</a>
+        <button id="open-install-modal-btn" type="button" class="btn btn-outline-gold btn-sm">Install App</button>
+      </div>
+    </div>
+  </footer>
 
   <!-- Install App Modal -->
   <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">

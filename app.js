@@ -1326,6 +1326,141 @@
       });
     });
 
+    // Interactive 3D Glassmorphic Phone Match Showcase
+    const phoneDeals = [
+      {
+        title: 'Sienna Cafe × @calcutta_plate',
+        meta: '2 Reels • ₹45,000',
+        progress: '58%',
+        img: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80',
+        alt: 'Kolkata food creator filming cafe reel'
+      },
+      {
+        title: 'Ballygunge Looms × @ananya_styles',
+        meta: '3 Reels • ₹62,000',
+        progress: '82%',
+        img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80',
+        alt: 'Kolkata fashion creator shoot'
+      },
+      {
+        title: 'GadgetBay × @banglatech_sayan',
+        meta: '1 Review + 4 Stories • ₹38,000',
+        progress: '36%',
+        img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+        alt: 'Kolkata tech creator portrait'
+      }
+    ];
+
+    const phoneFrame = document.getElementById('fz-phone-media-frame');
+    const phoneImg = document.getElementById('fz-phone-img');
+    const phoneTitle = document.getElementById('fz-phone-title');
+    const phoneMeta = document.getElementById('fz-phone-meta');
+    const phoneFill = document.getElementById('fz-phone-scrubber-fill');
+    const prevBtn = document.getElementById('fz-phone-prev');
+    const toggleBtn = document.getElementById('fz-phone-toggle');
+    const nextBtn = document.getElementById('fz-phone-next');
+    const phoneWrap = document.getElementById('fz-phone-wrap');
+    const glassPhone = document.getElementById('fz-glass-phone');
+
+    if (phoneImg && phoneTitle && phoneMeta && phoneFill) {
+      let dealIndex = 0;
+      let isPlaying = true;
+      let timerId = null;
+
+      const renderPhoneDeal = (idx) => {
+        const deal = phoneDeals[idx];
+        if (!deal) return;
+        if (phoneFrame) phoneFrame.classList.add('is-switching');
+        window.setTimeout(() => {
+          phoneTitle.textContent = deal.title;
+          phoneMeta.textContent = deal.meta;
+          phoneFill.style.width = deal.progress;
+          phoneImg.src = deal.img;
+          phoneImg.alt = deal.alt;
+          if (phoneFrame) phoneFrame.classList.remove('is-switching');
+        }, 160);
+      };
+
+      const startAutoPlay = () => {
+        if (timerId) window.clearInterval(timerId);
+        timerId = window.setInterval(() => {
+          if (!isPlaying) return;
+          dealIndex = (dealIndex + 1) % phoneDeals.length;
+          renderPhoneDeal(dealIndex);
+        }, 4200);
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          dealIndex = (dealIndex - 1 + phoneDeals.length) % phoneDeals.length;
+          renderPhoneDeal(dealIndex);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          dealIndex = (dealIndex + 1) % phoneDeals.length;
+          renderPhoneDeal(dealIndex);
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          toggleBtn.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
+          toggleBtn.setAttribute(
+            'aria-label',
+            isPlaying ? 'Pause featured match showcase' : 'Play featured match showcase'
+          );
+        });
+      }
+
+      startAutoPlay();
+    }
+
+    // Subtle Mouse-Parallax 3D Tilt on Desktop
+    if (phoneWrap && glassPhone && window.matchMedia('(pointer: fine)').matches) {
+      phoneWrap.addEventListener('mousemove', (e) => {
+        const rect = phoneWrap.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        glassPhone.style.transform = `perspective(900px) rotateY(${(-10 + x * 14).toFixed(2)}deg) rotateX(${(4 - y * 10).toFixed(2)}deg)`;
+      });
+      phoneWrap.addEventListener('mouseleave', () => {
+        glassPhone.style.transform = '';
+      });
+    }
+
+    // Scroll-Reveal Animations for Landing Sections & Cards
+    const revealTargets = document.querySelectorAll(
+      'main > section:not(.fz-hero), .portal-card, .fz-faq-item'
+    );
+    if ('IntersectionObserver' in window && revealTargets.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealTargets.forEach((el) => {
+        el.classList.add('fz-reveal');
+        observer.observe(el);
+      });
+    }
+
+    // FAQ Accordion Interaction
+    document.querySelectorAll('.fz-faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+    });
+
     if (!getSession()) {
       try {
         await window.InfluzoAPI.checkHealth();
