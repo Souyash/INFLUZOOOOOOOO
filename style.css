@@ -455,7 +455,22 @@ body {
   text-decoration: none;
   overflow: hidden;
   white-space: nowrap;
+  max-width: 100%;
   flex-shrink: 0;
+}
+
+.portal-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portal-card-actions .btn {
+  flex: 1 1 180px;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  padding: 12px 16px;
 }
 
 .btn:hover:not(:disabled) {
