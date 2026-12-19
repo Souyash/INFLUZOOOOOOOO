@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./style.css" />
@@ -27,9 +27,9 @@
     <div class="container header-inner">
       <div class="brand-group">
         <a href="./index.html" class="brand-logo" aria-label="Fluenzly Home">
-          FLUENZ<span class="brand-accent">LY</span>
+          FLUENZ<span class="brand-accent">LY</span><span class="logo-sparks" aria-hidden="true"></span>
         </a>
-        <span class="hub-pill">Kolkata Hub</span>
+        <span class="hub-pill">📍 Kolkata Hub</span>
       </div>
 
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -66,86 +66,123 @@
       </div>
     </aside>
 
-    <!-- Kinetic Metapic-Inspired Hero + Floating Stage -->
-    <section class="kinetic-hero">
-      <div class="audience-switch" role="tablist" aria-label="Audience Switch">
-        <button type="button" class="audience-pill active" data-audience="creator">• For Creators</button>
-        <button type="button" class="audience-pill" data-audience="brand">For Brands</button>
-      </div>
+    <!-- Mockup-Matched 2-Column Hero + Lower Phone Showcase -->
+    <section class="fz-hero">
+      <div class="fz-hero-grid">
+        <!-- Left Column: Audience Toggle, Brush-Script Headline, CTAs & 4 Stat Pills -->
+        <div class="fz-hero-left">
+          <div class="audience-switch" role="tablist" aria-label="Audience Switch">
+            <button type="button" class="audience-pill active" data-audience="creator">✦ For Creators</button>
+            <button type="button" class="audience-pill" data-audience="brand">✦ For Brands</button>
+          </div>
 
-      <h1 class="kinetic-title" id="hero-dynamic-title">
-        <span class="kinetic-word d1">Where</span>
-        <span class="kinetic-word d2 editorial-italic gold-text">Creators</span>
-        <span class="kinetic-word d3">and</span>
-        <span class="kinetic-word d4">Brands</span>
-        <span class="kinetic-word d5 editorial-italic gold-text">Grow.</span>
-      </h1>
+          <h1 class="fz-hero-title" id="hero-dynamic-title">
+            Where <span class="brush-accent">Creators</span><br />
+            and Brands <span class="brush-accent brush-underline">Grow.</span>
+          </h1>
 
-      <p class="kinetic-sub" id="hero-dynamic-sub">
-        Kolkata's specialized marketing middleman. Onboard as a Brand or Creator — our agency team handles pitching, vetting, and brokering every deal.
-      </p>
+          <p class="fz-hero-sub" id="hero-dynamic-sub">
+            Kolkata's specialized marketing middleman. Onboard as a Brand or Creator — our agency team handles pitching, vetting, and brokering every deal.
+          </p>
 
-      <div class="hero-cta-group" style="justify-content: center;">
-        <a id="hero-primary-cta" href="./auth.html" class="btn btn-gold">Onboard as a Creator</a>
-        <a id="hero-secondary-cta" href="./connect.html" class="btn btn-outline-gold">Tell Fluenzly What You Need</a>
-      </div>
+          <div class="hero-cta-group">
+            <a id="hero-primary-cta" href="./auth.html" class="btn btn-gold">Onboard as a Creator &rarr;</a>
+            <a id="hero-secondary-cta" href="./connect.html" class="btn btn-outline-gold">Tell Fluenzly What You Need</a>
+          </div>
 
-      <!-- Real Kolkata Hub Highlights in Hero -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px;">
-        <span class="tag">8 Vetted Kolkata Creators</span>
-        <span class="tag">5 Active Brand Partners</span>
-        <span class="tag">₹2,45,000+ Active Deal Pool</span>
-        <span class="tag">20% &rarr; 10% Milestone Cuts</span>
-      </div>
-
-      <!-- Floating Phone & Real Orbiting Kolkata Items -->
-      <div class="orbit-stage" aria-label="Fluenzly Showcase">
-        <div class="float-tile t1">
-          <div class="ig-avatar">AS</div>
-          <div style="text-align: left;">
-            <strong>Arjun Sengupta (@calcutta_plate)</strong>
-            <div class="muted-text" style="font-size: 0.72rem;">Food &amp; Cafes • 84.5K • ₹12,000/Reel</div>
+          <div class="fz-stat-pills">
+            <span class="fz-stat-pill"><strong>8 Vetted</strong><small>Kolkata Creators</small></span>
+            <span class="fz-stat-pill"><strong>5 Active</strong><small>Brand Partners</small></span>
+            <span class="fz-stat-pill"><strong>₹2,45,000+</strong><small>Active Deal Pool</small></span>
+            <span class="fz-stat-pill"><strong>20% &rarr; 10%</strong><small>Milestone Cuts</small></span>
           </div>
         </div>
 
-        <div class="float-tile t2">
-          <span class="genuinity-pill">98% Genuine</span>
-          <div style="text-align: left;">
-            <strong>Sienna Cafe &amp; Roastery</strong>
-            <div class="muted-text" style="font-size: 0.72rem;">Hindustan Park • ₹45,000 Pool</div>
+        <!-- Right Column: Creator Visual + Orbiting Influencer/Brand Cards + Handwritten Note -->
+        <div class="fz-hero-right" aria-label="Kolkata Creator Showcase">
+          <div class="fz-blob-stage">
+            <svg class="fz-crown" viewBox="0 0 48 36" fill="none" stroke="#3f9e3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 28L4 10l12 9 8-13 8 13 12-9-2 18H6z" />
+            </svg>
+
+            <div class="fz-portrait-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80"
+                alt="Kolkata Creator"
+                class="fz-portrait-img"
+              />
+            </div>
+
+            <div class="fz-orbit-card fz-orbit-left">
+              <div class="ig-avatar">IN</div>
+              <div>
+                <div style="font-size: 0.72rem; color: #3f5e4d; font-weight: 600;">Influencer</div>
+                <strong style="font-size: 0.92rem;">150K+ <span style="font-weight: 500; font-size: 0.74rem;">Followers</span></strong>
+              </div>
+            </div>
+
+            <div class="fz-orbit-card fz-orbit-right">
+              <div class="ig-avatar">BR</div>
+              <div>
+                <div style="font-size: 0.72rem; color: #3f5e4d; font-weight: 600;">Brand</div>
+                <strong style="font-size: 0.78rem;">Reach the right creators</strong>
+              </div>
+            </div>
+
+            <div class="fz-handwritten-note">
+              Create.<br />Collaborate.<br />Grow.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Showcase: Creator Cards Flanking Central Phone Mockup -->
+      <div class="fz-lower-stage">
+        <div class="fz-lower-left">
+          <a href="./brand.html" class="fz-creator-pill">
+            <div class="ig-avatar">AS</div>
+            <div style="text-align: left; flex: 1;">
+              <strong>Arjun Sengupta (@calcutta_plate)</strong>
+              <div class="muted-text" style="font-size: 0.75rem;">Food &amp; Cafes • 84.5K • ₹12,000/Reel</div>
+            </div>
+            <span class="fz-arrow">&rarr;</span>
+          </a>
+          <div class="fz-community-note">
+            <span>Join the growing<br />creator community!</span>
           </div>
         </div>
 
-        <div class="phone-frame">
+        <div class="phone-frame fz-phone">
           <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <p class="eyebrow" style="margin-bottom: 6px; color: #e2be4b;">Live Kolkata Match</p>
-            <div class="brand-logo" style="font-size: 1.45rem; margin-bottom: 10px; color: #faf6ed;">
-              FLUENZ<span style="color: #e2be4b;">LY</span>
+          <div class="phone-screen fz-phone-screen">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="brand-logo" style="font-size: 0.95rem; color: #143d25;">FLUENZ<span style="color: #3f9e3a;">LY</span></span>
+              <span style="font-size: 0.85rem; color: #143d25;">🔔</span>
             </div>
-            <div style="width: 100%; padding: 10px; border-radius: 14px; background: rgba(250, 246, 237, 0.08); border: 1px solid rgba(250, 246, 237, 0.16); margin-bottom: 10px; text-align: left;">
-              <div style="font-size: 0.7rem; color: #e2be4b; font-weight: 700;">ACTIVE DEAL</div>
-              <div style="font-size: 0.82rem; font-weight: 700; color: #faf6ed;">Sienna Cafe &times; @calcutta_plate</div>
-              <div style="font-size: 0.72rem; color: #cbd5c0; margin-top: 2px;">2 Reels + 4 Stories • ₹45,000</div>
+            <div style="width: 100%; padding: 14px 10px; border-radius: 16px; background: linear-gradient(135deg, #2d6a4f, #143d25); color: #fafaf4; margin-bottom: 10px;">
+              <div style="font-size: 0.68rem; opacity: 0.85;">Live Kolkata Match</div>
+              <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.06em;">FLUENZLY</div>
             </div>
-            <span class="rating-pill" style="color: #faf6ed; border-color: rgba(226, 190, 75, 0.5);">★ 4.9 • Founding 25</span>
+            <div style="width: 100%; padding: 10px; border-radius: 14px; background: #ffffff; border: 1px solid rgba(20, 61, 37, 0.12); text-align: left;">
+              <div style="font-size: 0.66rem; color: #3f5e4d; font-weight: 700;">Active Deal</div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: #143d25;">Sienna Cafe &times; @calcutta_plate</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.7rem; color: #3f5e4d;">
+                <span>2 Reels • 4 Stories</span>
+                <span style="background: #d9f2b4; color: #143d25; padding: 2px 7px; border-radius: 999px; font-weight: 700;">₹45,000</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="float-tile t3">
-          <div class="ig-avatar">SC</div>
-          <div style="text-align: left;">
-            <strong>Sayan (@banglatech_sayan)</strong>
-            <div class="muted-text" style="font-size: 0.72rem;">★ 5.0 • 18 Deals • ₹15,000/Reel</div>
-          </div>
-        </div>
-
-        <div class="float-tile t4">
-          <span class="genuinity-pill">96% Genuine</span>
-          <div style="text-align: left;">
-            <strong>Kalyani Heritage Jewels</strong>
-            <div class="muted-text" style="font-size: 0.72rem;">Festive Reels • ₹80,000 Pool</div>
-          </div>
+        <div class="fz-lower-right">
+          <a href="./brand.html" class="fz-creator-pill">
+            <div class="ig-avatar">SC</div>
+            <div style="text-align: left; flex: 1;">
+              <strong>Sayan (@banglatech_sayan)</strong>
+              <div class="muted-text" style="font-size: 0.75rem;">★ 5.0 • 18 Deals • ₹15,000/Reel</div>
+            </div>
+            <span class="fz-arrow">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>

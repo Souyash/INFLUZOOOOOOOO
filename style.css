@@ -2222,27 +2222,31 @@ body[data-page="landing"] {
   background-color: #f3c4e3;
   background-image: linear-gradient(135deg, #f1bde0 0%, #f7d8ea 45%, #fae3d4 100%);
   background-attachment: fixed;
-  color: #1b1622;
+body[data-page="landing"] {
+  background-color: #fafaf4;
+  background-image:
+    radial-gradient(circle at 86% 24%, rgba(197, 236, 154, 0.58) 0%, transparent 40%),
+    radial-gradient(circle at 12% 84%, rgba(203, 238, 162, 0.52) 0%, transparent 42%),
+    linear-gradient(135deg, #fbfaf3 0%, #f4f7ee 52%, #edf5e6 100%);
+  background-attachment: fixed;
+  color: #143d25;
 }
 
 body[data-page="landing"] .app-header {
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom: none;
+  background: rgba(250, 250, 244, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(20, 61, 37, 0.08);
 }
 
 body[data-page="landing"] .brand-logo {
-  color: #191320;
+  color: #143d25;
 }
 
 body[data-page="landing"] .nav-links {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.14));
-  border-color: rgba(255, 255, 255, 0.65);
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-    inset 0 -1.5px 3px rgba(45, 24, 52, 0.1),
-    0 12px 32px rgba(45, 24, 52, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(20, 61, 37, 0.1);
+  box-shadow: 0 12px 30px rgba(20, 61, 37, 0.08);
 }
 
 body[data-page="landing"] .nav-link {
@@ -2364,6 +2368,244 @@ body[data-page="landing"] .mosaic-chip:nth-child(3) { background: #e3ece7; }
 body[data-page="landing"] .mosaic-chip:nth-child(4) { background: #f4efe1; }
 body[data-page="landing"] .mosaic-chip:nth-child(5) { background: #e6efe9; }
 body[data-page="landing"] .mosaic-chip:nth-child(6) { background: #f7f1e3; }
+
+/* ==========================================================================
+   Fluenzly Mockup-Matched Hero & Lower Phone Showcase
+   ========================================================================== */
+
+.fz-hero {
+  padding: 26px 0 36px;
+}
+
+.fz-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.fz-hero-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #143d25;
+}
+
+.brush-accent {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.18em;
+  color: #3f9e3a;
+  display: inline-block;
+}
+
+.brush-underline {
+  position: relative;
+}
+
+.brush-underline::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 2px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #65c454, #3f9e3a);
+  transform: rotate(-1.5deg);
+}
+
+.fz-hero-sub {
+  margin: 0 0 22px;
+  max-width: 52ch;
+  color: #355240;
+  font-size: 0.98rem;
+}
+
+.fz-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.fz-stat-pill {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: rgba(217, 242, 180, 0.45);
+  border: 1px solid rgba(63, 158, 58, 0.22);
+  color: #143d25;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.fz-stat-pill small {
+  font-size: 0.72rem;
+  color: #3f5e4d;
+  font-weight: 600;
+}
+
+.fz-hero-right {
+  display: flex;
+  justify-content: center;
+}
+
+.fz-blob-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fz-portrait-wrap {
+  width: 270px;
+  height: 320px;
+  border-radius: 52% 48% 44% 56% / 48% 54% 46% 52%;
+  background: radial-gradient(circle at 40% 35%, #d9f2b4, #b7e48b);
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 24px 56px rgba(20, 61, 37, 0.16);
+}
+
+.fz-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.18);
+  display: block;
+}
+
+.fz-crown {
+  position: absolute;
+  top: 6px;
+  right: 76px;
+  width: 38px;
+  height: 28px;
+  transform: rotate(12deg);
+  animation: floatTile 5s ease-in-out infinite;
+}
+
+.fz-orbit-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 61, 37, 0.12);
+  box-shadow: 0 14px 32px rgba(20, 61, 37, 0.12);
+  color: #143d25;
+  animation: floatTile 6s ease-in-out infinite;
+}
+
+.fz-orbit-left {
+  top: 52px;
+  left: 0;
+}
+
+.fz-orbit-right {
+  top: 86px;
+  right: 0;
+  animation-delay: 1.2s;
+}
+
+.fz-handwritten-note {
+  position: absolute;
+  right: 16px;
+  bottom: 34px;
+  font-family: "Caveat", cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #143d25;
+  transform: rotate(-6deg);
+}
+
+.fz-lower-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-top: 34px;
+}
+
+.fz-lower-left,
+.fz-lower-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.fz-creator-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  padding: 12px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 61, 37, 0.12);
+  box-shadow: 0 14px 34px rgba(20, 61, 37, 0.1);
+  color: #143d25;
+  text-decoration: none;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease;
+}
+
+.fz-creator-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(20, 61, 37, 0.16);
+}
+
+.fz-arrow {
+  font-weight: 800;
+  color: #3f9e3a;
+  font-size: 1.1rem;
+}
+
+.fz-community-note {
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #143d25;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(-4deg);
+}
+
+.fz-phone {
+  margin: 0 auto;
+  width: 245px;
+  height: 360px;
+}
+
+.fz-phone-screen {
+  background: #fafaf4 !important;
+  justify-content: flex-start !important;
+}
+
+@media (min-width: 940px) {
+  .fz-hero-grid {
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 36px;
+  }
+
+  .fz-lower-stage {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    margin-top: 42px;
+  }
+}
 
 body[data-page="landing"] .kpi-label,
 body[data-page="landing"] .kpi-sub,
