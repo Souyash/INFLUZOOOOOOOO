@@ -2463,8 +2463,8 @@ body[data-page="landing"] .mosaic-chip:nth-child(6) { background: #f7f1e3; }
 
 .fz-crown {
   position: absolute;
-  top: 8px;
-  right: 112px;
+  top: -8px;
+  right: 118px;
   width: 38px;
   height: 28px;
   transform: rotate(12deg);
@@ -2487,20 +2487,20 @@ body[data-page="landing"] .mosaic-chip:nth-child(6) { background: #f7f1e3; }
 }
 
 .fz-orbit-left {
-  top: 28px;
-  left: -10px;
+  top: 24px;
+  left: -16px;
 }
 
 .fz-orbit-right {
-  bottom: 92px;
-  right: -10px;
+  top: 44px;
+  right: -16px;
   animation-delay: 1.2s;
 }
 
 .fz-handwritten-note {
   position: absolute;
-  right: 16px;
-  bottom: 34px;
+  right: 12px;
+  bottom: 12px;
   font-family: "Playfair Display", Georgia, serif;
   font-style: italic;
   font-size: 1.45rem;
@@ -2508,6 +2508,42 @@ body[data-page="landing"] .mosaic-chip:nth-child(6) { background: #f7f1e3; }
   line-height: 1.15;
   color: #092f20;
   transform: rotate(-8deg);
+}
+
+@media (max-width: 639px) {
+  .fz-blob-stage {
+    flex-direction: column;
+    gap: 12px;
+    min-height: auto;
+    padding: 12px 0;
+  }
+
+  .fz-crown {
+    top: 4px;
+    right: calc(50% - 110px);
+  }
+
+  .fz-orbit-card {
+    position: static;
+    width: 100%;
+    max-width: 280px;
+    justify-content: flex-start;
+  }
+
+  .fz-orbit-left,
+  .fz-orbit-right {
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+  }
+
+  .fz-handwritten-note {
+    position: static;
+    transform: rotate(-3deg);
+    text-align: center;
+    margin-top: 4px;
+  }
 }
 
 .fz-lower-stage {
