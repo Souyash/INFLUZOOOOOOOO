@@ -414,25 +414,32 @@ body {
 }
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 11px 22px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.48);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
   text-decoration: none;
+  overflow: hidden;
 }
 
-.btn:active {
-  transform: translateY(1px);
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
 }
 
 .btn:disabled {
@@ -441,13 +448,13 @@ body {
 }
 
 .btn-sm {
-  padding: 7px 12px;
-  font-size: 0.8rem;
+  padding: 8px 16px;
+  font-size: 0.82rem;
 }
 
 .btn-xs {
-  padding: 5px 10px;
-  font-size: 0.75rem;
+  padding: 6px 13px;
+  font-size: 0.76rem;
 }
 
 .btn-block {
@@ -455,82 +462,86 @@ body {
 }
 
 .btn-gold {
-  background: linear-gradient(145deg, rgba(37, 99, 235, 0.88), rgba(29, 78, 216, 0.92));
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 52%, #1d4ed8 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.52);
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.28),
-    0 10px 28px rgba(29, 78, 216, 0.35);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -2px 5px rgba(15, 23, 42, 0.32),
+    0 10px 26px rgba(37, 99, 235, 0.34);
 }
 
 .btn-gold:hover:not(:disabled) {
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #6366f1 0%, #3b82f6 52%, #2563eb 100%);
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.28),
-    0 14px 32px rgba(37, 99, 235, 0.48);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 5px rgba(15, 23, 42, 0.32),
+    0 14px 34px rgba(37, 99, 235, 0.48);
 }
 
 .btn-outline-gold {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.32));
+  color: #1e1b4b;
+  border: 1px solid rgba(255, 255, 255, 0.82);
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -1.5px 3px rgba(0, 0, 0, 0.16),
-    0 8px 24px rgba(0, 0, 0, 0.18);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 3px rgba(45, 24, 52, 0.08),
+    0 8px 22px rgba(45, 24, 52, 0.1);
 }
 
 .btn-outline-gold:hover:not(:disabled) {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
-  border-color: rgba(255, 255, 255, 0.6);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.56));
+  border-color: #ffffff;
+  color: #1d4ed8;
 }
 
 .btn-secondary {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, #2b2138, #191320);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.4),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.22),
-    0 8px 20px rgba(0, 0, 0, 0.2);
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+    0 8px 22px rgba(25, 19, 32, 0.24);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1));
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #3b2d4d, #221a2c);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 12px 28px rgba(25, 19, 32, 0.34);
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  border-color: transparent;
+  background: rgba(30, 27, 75, 0.06);
+  color: #1e1b4b;
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .btn-ghost:hover:not(:disabled) {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.68);
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.55);
+  color: #1e1b4b;
   cursor: pointer;
-  transition: color var(--transition), border-color var(--transition);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(45, 24, 52, 0.1);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease;
 }
 
 .icon-btn:hover {
-  color: var(--text);
-  border-color: var(--border-hover);
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.88);
+  transform: scale(1.06);
 }
 
 .input,
@@ -1488,29 +1499,30 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding: 4px;
-  background: #0d0d0d;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-pill);
   margin-bottom: 20px;
 }
 
 .auth-tab-btn {
   padding: 9px 12px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--text-muted);
+  color: #4b3d52;
   font-family: var(--font-sans);
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition);
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
 }
 
 .auth-tab-btn.active {
-  background: var(--gold);
-  color: #0a0a0a;
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  color: #ffffff;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 6px 16px rgba(37, 99, 235, 0.35);
 }
 
 .role-selector {
@@ -2577,26 +2589,29 @@ body[data-page="landing"] .activity-item {
   align-items: center;
   gap: 6px;
   min-height: 38px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.56);
+  color: #1e1b4b;
   font-family: var(--font-sans);
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(45, 24, 52, 0.08);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 
 .ig-action-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px) scale(1.03);
 }
 
 .ig-action-btn.liked {
-  color: var(--gold);
-  background: var(--gold-muted);
-  border-color: var(--gold-border);
+  color: #ffffff;
+  background: linear-gradient(135deg, #ec4899, #be185d);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(190, 24, 93, 0.35);
 }
 
 .ig-caption-wrap {
