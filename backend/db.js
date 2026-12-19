@@ -301,9 +301,9 @@ function hashSeedPassword(password) {
 async function seedIfEmpty() {
   const defaultHash = hashSeedPassword('influzo123');
   const demoUsers = [
-    ['demo:admin', 'admin@influzo.in', 'Influzo Kolkata Ops', null, 'admin'],
-    ['demo:brand', 'brand@influzo.in', 'Sienna Cafe & Roastery', null, 'brand'],
-    ['demo:creator', 'creator@influzo.in', 'Arjun Sengupta', '@calcutta_plate', 'creator'],
+    ['demo:admin', 'admin@fluenzly.in', 'Fluenzly Kolkata Ops', null, 'admin'],
+    ['demo:brand', 'brand@fluenzly.in', 'Sienna Cafe & Roastery', null, 'brand'],
+    ['demo:creator', 'creator@fluenzly.in', 'Arjun Sengupta', '@calcutta_plate', 'creator'],
   ];
 
   for (const [sub, email, name, handle, role] of demoUsers) {
@@ -319,8 +319,8 @@ async function seedIfEmpty() {
   }
 
   const creatorCount = await get('SELECT COUNT(*) AS cnt FROM creators;');
-  const brandUser = await get("SELECT id FROM users WHERE email = 'brand@influzo.in'");
-  const creatorUser = await get("SELECT id FROM users WHERE email = 'creator@influzo.in'");
+  const brandUser = await get("SELECT id FROM users WHERE email = 'brand@fluenzly.in'");
+  const creatorUser = await get("SELECT id FROM users WHERE email = 'creator@fluenzly.in'");
   const brandId = brandUser ? brandUser.id : 1;
   const creatorId = creatorUser ? creatorUser.id : 1;
 
@@ -382,7 +382,7 @@ async function seedIfEmpty() {
     await run(
       `INSERT INTO chat_messages (room_id, sender_id, sender_name, sender_role, message)
        VALUES
-         ('kolkata-general', ?, 'Influzo Kolkata Ops', 'admin', 'Welcome to the Kolkata Founding 25 Hub! All briefs, pitches, and payouts are managed right here.'),
+         ('kolkata-general', ?, 'Fluenzly Kolkata Ops', 'admin', 'Welcome to the Kolkata Founding 25 Hub! All briefs, pitches, and payouts are managed right here.'),
          ('kolkata-general', ?, 'Sienna Cafe & Roastery', 'brand', 'Hi creators! Our Hindustan Park tasting brief (₹45,000 pool) is live in Open Brand Briefs.'),
          ('kolkata-general', ?, 'Arjun Sengupta', 'creator', 'Excited to collaborate! Sent a pitch for the seasonal menu reel.')`,
       [creatorId, brandId, creatorId]
@@ -457,7 +457,7 @@ async function seedIfEmpty() {
   const milestoneCount = await get('SELECT COUNT(*) AS cnt FROM milestones;');
   if (!milestoneCount || milestoneCount.cnt === 0) {
     const tiers = [
-      ['Starter Tier', 0, 0, 20, 'Standard 20% Influzo agency management fee'],
+      ['Starter Tier', 0, 0, 20, 'Standard 20% Fluenzly agency management fee'],
       ['Silver Milestone', 5, 100000, 15, '5+ Deals or ₹1L+ volume → Fee drops to 15%'],
       ['Gold Milestone', 10, 250000, 12, '10+ Deals or ₹2.5L+ volume → Fee drops to 12%'],
       ['Founding 25 Elite', 15, 500000, 10, '15+ Deals or ₹5L+ volume → Half-fee 10% VIP cut'],

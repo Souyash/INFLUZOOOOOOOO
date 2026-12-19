@@ -1,5 +1,5 @@
 -- ============================================================================
--- INFLUZO — MySQL / phpMyAdmin Production Schema
+-- FLUENZLY — MySQL / phpMyAdmin Production Schema
 -- Import this file directly in phpMyAdmin -> Import -> Go
 -- ============================================================================
 
@@ -187,7 +187,7 @@ CREATE TABLE IF NOT EXISTS brand_requests (
 
 -- Seed Milestone Tiers
 INSERT IGNORE INTO milestones (tier_name, min_deals, min_volume_inr, commission_cut_percent, perk_summary) VALUES
-  ('Starter Tier', 0, 0, 20, 'Standard 20% Influzo agency management fee'),
+  ('Starter Tier', 0, 0, 20, 'Standard 20% Fluenzly agency management fee'),
   ('Silver Milestone', 5, 100000, 15, '5+ Deals or ₹1L+ volume -> Fee drops to 15%'),
   ('Gold Milestone', 10, 250000, 12, '10+ Deals or ₹2.5L+ volume -> Fee drops to 12%'),
   ('Founding 25 Elite', 15, 500000, 10, '15+ Deals or ₹5L+ volume -> Half-fee 10% VIP cut');

@@ -1,6 +1,6 @@
 <?php
 /**
- * Influzo — Production PHP PDO MySQL REST API (for cPanel / Hostinger / phpMyAdmin)
+ * Fluenzly — Production PHP PDO MySQL REST API (for cPanel / Hostinger / phpMyAdmin)
  * Zero external Composer dependencies required.
  */
 
@@ -127,7 +127,7 @@ $route = '/' . ltrim($route, '/');
 // ============================================================================
 
 if ($method === 'GET' && $route === '/health') {
-    jsonOut(200, ['status' => 'ok', 'service' => 'Influzo PHP MySQL API']);
+    jsonOut(200, ['status' => 'ok', 'service' => 'Fluenzly PHP MySQL API']);
 }
 
 if ($method === 'POST' && $route === '/auth/signup') {
@@ -364,7 +364,7 @@ if ($method === 'POST' && $route === '/chat/messages') {
     $msg = trim((string)($b['message'] ?? ''));
     if ($msg === '') jsonOut(400, ['error' => 'Message cannot be empty.']);
     if (containsPhoneNumber($msg)) {
-        jsonOut(400, ['error' => 'Sharing phone numbers or contact digits in chat is not allowed. Please keep all communication inside Influzo.']);
+        jsonOut(400, ['error' => 'Sharing phone numbers or contact digits in chat is not allowed. Please keep all communication inside Fluenzly.']);
     }
     $u = $pdo->prepare('SELECT name, role FROM users WHERE id = ?');
     $u->execute([$authUser['id']]);

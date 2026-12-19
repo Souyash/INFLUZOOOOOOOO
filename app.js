@@ -1,5 +1,5 @@
 /**
- * Influzo — Kolkata Creator & Brand Matchmaking Platform
+ * Fluenzly — Kolkata Creator & Brand Matchmaking Platform
  * Shared state, realtime cross-tab sync, PWA install, and page controllers
  * for Landing, Auth, Admin, Brand, and Influencer portals.
  */
@@ -176,7 +176,7 @@
 
     const session = getSession();
     const rooms = [
-      { id: 'kolkata-general', name: 'Kolkata General Hub', sub: 'Brands, Creators & Influzo Ops', tag: 'Live', initials: 'KH' },
+      { id: 'kolkata-general', name: 'Kolkata General Hub', sub: 'Brands, Creators & Fluenzly Ops', tag: 'Live', initials: 'KH' },
       { id: 'food-cafes', name: 'Food & Cafes Room', sub: 'Park Street, Ballygunge & Salt Lake', tag: 'Niche', initials: 'FC' },
       { id: 'fashion-lifestyle', name: 'Fashion & Lifestyle', sub: 'Festive & Handloom Campaigns', tag: 'Niche', initials: 'FL' },
       ...state.campaigns.slice(0, 5).map((c) => ({
@@ -233,7 +233,7 @@
               <div id="wa-active-avatar" class="ig-avatar">KH</div>
               <div style="min-width: 0;">
                 <h3 id="wa-active-title" style="margin: 0; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Kolkata General Hub</h3>
-                <p id="wa-active-sub" class="muted-text" style="margin: 0; font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Brands, Creators &amp; Influzo Ops</p>
+                <p id="wa-active-sub" class="muted-text" style="margin: 0; font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Brands, Creators &amp; Fluenzly Ops</p>
               </div>
             </div>
             <span class="tag">No Phone Numbers</span>
@@ -729,7 +729,7 @@
             <section class="card" style="max-width: 480px; margin: 48px auto; padding: 28px; text-align: center;">
               <p class="eyebrow">Restricted Area</p>
               <h1 class="section-title" style="margin-bottom: 8px;">Access Denied</h1>
-              <p class="muted-text" style="margin-bottom: 20px;">This portal is restricted to Influzo Agency Admins.</p>
+              <p class="muted-text" style="margin-bottom: 20px;">This portal is restricted to Fluenzly Agency Admins.</p>
               <a href="./index.html" class="btn btn-gold btn-block">Return Home</a>
             </section>
           `;
@@ -780,7 +780,7 @@
           <p class="eyebrow">Protected Portal</p>
           <h1 class="section-title" style="margin-bottom: 8px;">Login Required</h1>
           <p class="muted-text" style="margin-bottom: 20px;">
-            Creator rosters, brand briefs, and agency metrics are hidden until you sign in to Influzo.
+            Creator rosters, brand briefs, and agency metrics are hidden until you sign in to Fluenzly.
           </p>
           <a href="./auth.html?next=${encodeURIComponent(`${pageName}.html`)}" class="btn btn-gold btn-block">
             Sign In to Continue
@@ -888,8 +888,8 @@
     const iconDataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgIcon)}`;
 
     const manifest = {
-      name: 'INFLUZO — Kolkata Creator Hub',
-      short_name: 'INFLUZO',
+      name: 'FLUENZLY — Kolkata Creator Hub',
+      short_name: 'FLUENZLY',
       description: 'Agency-led influencer marketing & creator-brand matchmaking in Kolkata.',
       start_url: './index.html',
       display: 'standalone',
@@ -936,7 +936,7 @@
     if (triggerBtn) {
       triggerBtn.addEventListener('click', async () => {
         if (!state.deferredInstallPrompt) {
-          showToast('Use Chrome/Edge menu → "Install Influzo" or iOS Safari steps.', 'gold');
+          showToast('Use Chrome/Edge menu → "Install Fluenzly" or iOS Safari steps.', 'gold');
           return;
         }
         state.deferredInstallPrompt.prompt();
@@ -944,7 +944,7 @@
         state.deferredInstallPrompt = null;
         if (outcome === 'accepted' && modal) {
           modal.classList.add('hidden');
-          showToast('Influzo installed!', 'success');
+          showToast('Fluenzly installed!', 'success');
         }
       });
     }
@@ -1281,7 +1281,7 @@
           <p class="eyebrow">Private Agency Roster</p>
           <h3 style="margin: 0 0 8px; font-family: var(--font-display);">Sign In to View Vetted Kolkata Creators</h3>
           <p class="muted-text" style="margin: 0 0 16px;">Creator handles, reel rates, and campaign metrics are protected until login.</p>
-          <a href="./auth.html" class="btn btn-gold btn-sm">Sign In to Influzo</a>
+          <a href="./auth.html" class="btn btn-gold btn-sm">Sign In to Fluenzly</a>
         </article>
       `;
     }
@@ -1366,7 +1366,7 @@
       tabSignup.classList.toggle('active', !isLogin);
       loginForm.classList.toggle('hidden', !isLogin);
       signupForm.classList.toggle('hidden', isLogin);
-      heading.textContent = isLogin ? 'Welcome Back' : 'Create Influzo Account';
+      heading.textContent = isLogin ? 'Welcome Back' : 'Create Fluenzly Account';
     }
 
     tabLogin.addEventListener('click', () => setAuthMode('login'));
@@ -1457,7 +1457,7 @@
       users.push(newUser);
       writeStorage(STORAGE_KEYS.USERS, users);
       setSession({ name, email, role, handle });
-      showToast(`Welcome to Influzo, ${name}!`, 'success');
+      showToast(`Welcome to Fluenzly, ${name}!`, 'success');
       redirectByRole(role);
     });
 
@@ -1465,11 +1465,11 @@
       btn.addEventListener('click', () => {
         const role = btn.dataset.fillDemo;
         const emails = {
-          brand: 'brand@influzo.in',
-          creator: 'creator@influzo.in',
+          brand: 'brand@fluenzly.in',
+          creator: 'creator@fluenzly.in',
         };
         setAuthMode('login');
-        loginForm.email.value = emails[role] || 'brand@influzo.in';
+        loginForm.email.value = emails[role] || 'brand@fluenzly.in';
         loginForm.password.value = 'influzo123';
         showToast(`Filled ${role} demo credentials — click Sign In.`, 'gold');
       });
@@ -2251,7 +2251,7 @@
         }
         applications.push(id);
         writeStorage(STORAGE_KEYS.APPLICATIONS, applications);
-        showToast('Application sent to Influzo Kolkata Ops!', 'success');
+        showToast('Application sent to Fluenzly Kolkata Ops!', 'success');
         renderOpportunities();
       }
     });
@@ -2484,7 +2484,7 @@
           const res = await window.InfluzoAPI.shareFeedPost(id);
           shareBtn.querySelector('.share-count').textContent = res.shares_count;
           if (navigator.share) {
-            navigator.share({ title: 'Influzo Kolkata Post', url: window.location.href }).catch(() => {});
+            navigator.share({ title: 'Fluenzly Kolkata Post', url: window.location.href }).catch(() => {});
           } else if (navigator.clipboard) {
             navigator.clipboard.writeText(window.location.href).catch(() => {});
           }
@@ -2558,7 +2558,7 @@
       document.getElementById('acc-city').textContent = user.city || 'Kolkata';
       document.getElementById('acc-name').textContent = user.name || 'Member';
       document.getElementById('acc-handle').textContent = user.instagram_handle ? normalizeHandle(user.instagram_handle) : user.email || '';
-      document.getElementById('acc-bio').textContent = user.bio || 'Kolkata creator & brand collaborator on Influzo.';
+      document.getElementById('acc-bio').textContent = user.bio || 'Kolkata creator & brand collaborator on Fluenzly.';
 
       document.getElementById('acc-stat-posts').textContent = stats.posts_count;
       document.getElementById('acc-stat-likes').textContent = stats.total_likes;
@@ -2688,7 +2688,7 @@
         pubForm.brand_name.value = `${cur.tier_name} (${cur.commission_cut_percent}% Cut)`;
         pubForm.deal_value.value = prog.volume_inr || 0;
         pubForm.roi_metric.value = `${prog.deals} Deals • ${cur.commission_cut_percent}% Fee Unlocked`;
-        pubForm.caption.value = `Reached ${cur.tier_name} on Influzo Kolkata! Unlocked our ${cur.commission_cut_percent}% agency cut after ${prog.deals} completed deals.`;
+        pubForm.caption.value = `Reached ${cur.tier_name} on Fluenzly Kolkata! Unlocked our ${cur.commission_cut_percent}% agency cut after ${prog.deals} completed deals.`;
         pubForm.caption.focus();
         showToast('Milestone celebration pre-filled — click Publish Now!', 'gold');
       });
@@ -2748,7 +2748,7 @@
   }
 
   // =========================================================================
-  // PAGE 9: DIRECT CONCIERGE ("CONNECT WITH INFLUZO")
+  // PAGE 9: DIRECT CONCIERGE ("CONNECT WITH FLUENZLY")
   // =========================================================================
 
   function initConnectPage() {
@@ -2823,7 +2823,7 @@
       setButtonLoading(submitBtn, true);
       try {
         await window.InfluzoAPI.submitConnectRequest(payload);
-        showToast('Request sent to Influzo Kolkata team!', 'success');
+        showToast('Request sent to Fluenzly Kolkata team!', 'success');
         confirmTitle.textContent = `${payload.brand_name} — Request Received`;
         confirmMeta.textContent = `${payload.collab_goal} • ${payload.target_reach} • ${formatINR(payload.budget_inr)}`;
         confirmCard.classList.remove('hidden');
@@ -2863,7 +2863,7 @@
         <div class="footer-grid">
           <div>
             <a href="./index.html" class="brand-logo" style="display: inline-block; margin-bottom: 10px;">
-              INFLU<span class="brand-accent">ZO</span>
+              FLUENZ<span class="brand-accent">LY</span>
             </a>
             <p class="muted-text" style="margin: 0 0 12px; max-width: 34ch;">
               Kolkata's specialized creator-brand matchmaking middleman. Vetted Founding 25 talent, curated pitches, and transparent agency milestones.
@@ -2904,7 +2904,7 @@
         </div>
 
         <div class="footer-bottom">
-          <span>&copy; 2026 INFLUZO Kolkata. All rights reserved.</span>
+          <span>&copy; 2026 FLUENZLY Kolkata. All rights reserved.</span>
           <span>Agency-Moderated • Phone-Protected Chat &amp; Pitches</span>
         </div>
       </div>
@@ -2915,7 +2915,7 @@
     if (footerInstallBtn) {
       footerInstallBtn.addEventListener('click', () => {
         if (modal) modal.classList.remove('hidden');
-        else showToast('Open Home page to install Influzo as an app.', 'gold');
+        else showToast('Open Home page to install Fluenzly as an app.', 'gold');
       });
     }
   }

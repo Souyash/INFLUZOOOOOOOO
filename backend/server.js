@@ -103,7 +103,7 @@ function containsPhoneNumber(text) {
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
-    service: 'Influzo API',
+    service: 'Fluenzly API',
     auth: 'Google OAuth 2.0 + JWT',
   });
 });
@@ -594,7 +594,7 @@ app.post('/api/chat/messages', requireAuth, async (req, res, next) => {
 
     if (containsPhoneNumber(rawMessage)) {
       return res.status(400).json({
-        error: 'Sharing phone numbers or contact digits in chat is not allowed. Please keep all communication inside Influzo.',
+        error: 'Sharing phone numbers or contact digits in chat is not allowed. Please keep all communication inside Fluenzly.',
       });
     }
 
@@ -663,7 +663,7 @@ app.post('/api/pitches', requireAuth, async (req, res, next) => {
 
     if (containsPhoneNumber(cleanMessage) || containsPhoneNumber(cleanDeliverables)) {
       return res.status(400).json({
-        error: 'Sharing phone numbers or contact digits in a pitch is not allowed. Please keep all communication inside Influzo.',
+        error: 'Sharing phone numbers or contact digits in a pitch is not allowed. Please keep all communication inside Fluenzly.',
       });
     }
 
@@ -1165,7 +1165,7 @@ app.patch('/api/deals/:id/stage', requireAuth, requireAdmin, async (req, res, ne
           req.user.id,
           existing.creator_name,
           existing.creator_handle,
-          `Successfully completed ${existing.deliverables} for ${existing.brand_name} via Influzo Kolkata!`,
+          `Successfully completed ${existing.deliverables} for ${existing.brand_name} via Fluenzly Kolkata!`,
           existing.niche,
           existing.brand_name,
           existing.deal_budget,
@@ -1182,7 +1182,7 @@ app.patch('/api/deals/:id/stage', requireAuth, requireAdmin, async (req, res, ne
 });
 
 // ============================================================================
-// 10. Direct Brand Concierge Requests ("Connect with Influzo")
+// 10. Direct Brand Concierge Requests ("Connect with Fluenzly")
 // ============================================================================
 
 app.post('/api/connect', async (req, res, next) => {
@@ -1258,7 +1258,7 @@ app.use((err, req, res, _next) => {
 initDb()
   .then(() => {
     app.listen(PORT, () => {
-      console.log(`Influzo API listening on http://localhost:${PORT}`);
+      console.log(`Fluenzly API listening on http://localhost:${PORT}`);
     });
   })
   .catch((err) => {
