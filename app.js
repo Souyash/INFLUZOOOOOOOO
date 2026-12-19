@@ -1738,8 +1738,8 @@
             </div>
             <p class="muted-text">${escapeHtml(b.brief_notes)}</p>
             <div class="metrics-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 0;">
-              <div class="metric-item"><span class="metric-label">Creator Pool</span><span class="metric-value">${formatINR(b.creator_budget)}</span></div>
-              <div class="metric-item"><span class="metric-label">Total w/ 20% Fee</span><span class="metric-value rate">${formatINR(b.total_investment || Math.round(b.creator_budget * 1.2))}</span></div>
+              <div class="metric-item"><span class="metric-label">Target Budget</span><span class="metric-value">${formatINR(b.creator_budget)}</span></div>
+              <div class="metric-item"><span class="metric-label">Brokering</span><span class="metric-value rate">Genuine Match</span></div>
             </div>
           </article>
         `

@@ -154,6 +154,9 @@ body {
 }
 
 .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 800;
@@ -161,6 +164,15 @@ body {
   color: #092f20;
   text-decoration: none;
   line-height: 1;
+}
+
+.brand-logo-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-accent {
