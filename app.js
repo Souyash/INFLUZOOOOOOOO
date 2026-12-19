@@ -687,20 +687,44 @@
       slot.innerHTML = `<a href="./auth.html" class="btn btn-gold btn-sm">Sign In</a>`;
       return;
     }
+
+    const handleLogout = () => {
+      clearSession();
+      showToast('Signed out', 'gold');
+      window.location.href = './auth.html';
+    };
+
     slot.innerHTML = `
-      <div class="user-pill">
+      <div class="user-pill header-auth-desktop-only">
         <span class="role-chip">${escapeHtml(user.role)}</span>
-        <span>${escapeHtml(user.name)}</span>
-        <button type="button" id="logout-btn" class="btn btn-ghost btn-xs" style="padding: 2px 6px;">Logout</button>
+        <span class="user-pill-name">${escapeHtml(user.name)}</span>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-xs" style="padding: 2px 8px;">Logout</button>
       </div>
     `;
     const logoutBtn = document.getElementById('logout-btn');
     if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
-        clearSession();
-        showToast('Signed out', 'gold');
-        window.location.href = './auth.html';
-      });
+      logoutBtn.addEventListener('click', handleLogout);
+    }
+
+    if (navLinks) {
+      const existingMobileUser = navLinks.querySelector('.mobile-user-menu');
+      if (existingMobileUser) existingMobileUser.remove();
+
+      const mobileUserEl = document.createElement('div');
+      mobileUserEl.className = 'mobile-user-menu';
+      mobileUserEl.innerHTML = `
+        <div class="mobile-user-info">
+          <span class="role-chip">${escapeHtml(user.role)}</span>
+          <span class="mobile-user-name">${escapeHtml(user.name)}</span>
+        </div>
+        <button type="button" id="mobile-logout-btn" class="btn btn-outline-gold btn-xs">Logout</button>
+      `;
+      navLinks.appendChild(mobileUserEl);
+
+      const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+      if (mobileLogoutBtn) {
+        mobileLogoutBtn.addEventListener('click', handleLogout);
+      }
     }
   }
 

@@ -1480,20 +1480,28 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
   font-size: 0.78rem;
-  color: var(--text);
-  max-width: 220px;
+  color: #111827;
+  max-width: 250px;
+}
+
+.user-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
 }
 
 .user-pill .btn-ghost {
-  background: rgba(255, 255, 255, 0.85);
-  color: #3f9e3a;
-  border-color: rgba(190, 24, 93, 0.25);
+  background: #ffffff;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
   font-weight: 700;
+  border-radius: var(--radius-pill);
 }
 
 .role-chip {
@@ -1501,8 +1509,53 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #0a0a0a;
-  background: var(--gold);
+  color: #ffffff;
+  background: #15803d;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.mobile-user-menu {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-top: 4px;
+  border-radius: 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.mobile-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mobile-user-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .header-auth-desktop-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .mobile-user-menu {
+    display: none !important;
+  }
+}
   padding: 2px 7px;
   border-radius: var(--radius-pill);
 }
