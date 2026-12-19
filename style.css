@@ -4,10 +4,10 @@
    ========================================================================== */
 
 :root {
-  --bg: #0a0a0a;
-  --surface: #121212;
-  --surface-elevated: #171717;
-  --border: #262626;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-elevated: #f8faf8;
+  --border: #e5e7eb;
   --border-hover: #383838;
 
   --gold: #d4af37;
@@ -15,9 +15,9 @@
   --gold-muted: rgba(212, 175, 55, 0.14);
   --gold-border: rgba(212, 175, 55, 0.35);
 
-  --text: #f5f5f5;
-  --text-muted: #a3a3a3;
-  --text-subtle: #737373;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
 
   --success: #22c55e;
   --success-bg: rgba(34, 197, 94, 0.12);
@@ -715,7 +715,7 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   padding: 12px;
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   margin-bottom: 14px;
@@ -1144,7 +1144,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   margin-bottom: 14px;
@@ -1662,7 +1662,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   font-size: 0.84rem;
@@ -1741,7 +1741,7 @@ body {
   padding: 9px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
   color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 600;
@@ -1776,7 +1776,7 @@ body {
   gap: 8px;
   padding: 12px 14px;
   margin-bottom: 16px;
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-sm);
 }
@@ -1850,7 +1850,7 @@ body {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
   box-shadow: var(--shadow-card);
 }
 
@@ -1858,7 +1858,7 @@ body {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  background: #111111;
+  background: #f8fafc;
   border-right: 1px solid var(--border);
   padding: 12px 8px;
 }
@@ -1917,7 +1917,7 @@ body {
 .wa-list-pane {
   display: flex;
   flex-direction: column;
-  background: #121212;
+  background: #ffffff;
   border-right: 1px solid var(--border);
   min-height: 0;
 }
@@ -2076,7 +2076,7 @@ body {
   margin: 8px 0;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background: #171717;
+  background: #f0fdf4;
   border: 1px solid var(--border);
   font-size: 0.72rem;
   color: var(--text-muted);
@@ -2095,7 +2095,7 @@ body {
   max-width: 78%;
   padding: 9px 13px;
   border-radius: 12px;
-  background: #161616;
+  background: #f3f4f6;
   border: 1px solid var(--border);
   align-self: flex-start;
 }
@@ -2128,7 +2128,7 @@ body {
   gap: 8px;
   padding: 10px 14px;
   border-top: 1px solid var(--border);
-  background: #121212;
+  background: #ffffff;
 }
 
 .chat-error-bar {
@@ -2799,7 +2799,7 @@ body[data-page="landing"] .activity-item {
 .mosaic-chip {
   padding: 18px 12px;
   border-radius: 12px;
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
   border: 1px solid var(--border);
   text-align: center;
   font-family: var(--font-display);
@@ -2826,7 +2826,7 @@ body[data-page="landing"] .activity-item {
   overflow: hidden;
   border: 1px solid var(--border);
   position: relative;
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
 }
 
 .collage-tile img {
@@ -3094,7 +3094,7 @@ body[data-page="landing"] .activity-item {
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #0d0d0d;
+  background: #f0fdf4; color: #111827;
 }
 
 .ig-grid-tile img {
