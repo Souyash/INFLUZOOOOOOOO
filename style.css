@@ -447,6 +447,8 @@ body {
   transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
   text-decoration: none;
   overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn:hover:not(:disabled) {

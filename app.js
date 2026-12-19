@@ -684,7 +684,7 @@
       }
     }
     if (!user) {
-      slot.innerHTML = `<a href="./auth.html" class="btn btn-gold btn-sm">Login / Sign Up</a>`;
+      slot.innerHTML = `<a href="./auth.html" class="btn btn-gold btn-sm">Sign In</a>`;
       return;
     }
     slot.innerHTML = `
@@ -2896,7 +2896,10 @@
             <p class="muted-text" style="margin: 0 0 10px; font-size: 0.84rem;">
               Need a custom campaign or creator match in Kolkata?
             </p>
-            <a href="./connect.html" class="btn btn-gold btn-sm">Request a Collab &rarr;</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a href="./connect.html" class="btn btn-gold btn-sm">Request a Collab &rarr;</a>
+              <button type="button" id="footer-install-btn" class="btn btn-outline-gold btn-sm">Install App</button>
+            </div>
           </div>
         </div>
 
@@ -2907,6 +2910,14 @@
       </div>
     `;
     document.body.appendChild(footer);
+    const footerInstallBtn = document.getElementById('footer-install-btn');
+    const modal = document.getElementById('install-modal');
+    if (footerInstallBtn) {
+      footerInstallBtn.addEventListener('click', () => {
+        if (modal) modal.classList.remove('hidden');
+        else showToast('Open Home page to install Influzo as an app.', 'gold');
+      });
+    }
   }
 
   function initResponsiveNav() {
