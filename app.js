@@ -2909,9 +2909,42 @@
     document.body.appendChild(footer);
   }
 
+  function initResponsiveNav() {
+    const actions = document.querySelector('.header-actions');
+    const navLinks = document.querySelector('.nav-links');
+    if (!actions || !navLinks || document.getElementById('mobile-menu-toggle')) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'mobile-menu-toggle';
+    btn.className = 'icon-btn mobile-menu-btn';
+    btn.setAttribute('aria-label', 'Toggle navigation menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = `
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+    `;
+    actions.appendChild(btn);
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navLinks.classList.toggle('mobile-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('mobile-open') && !navLinks.contains(e.target) && e.target !== btn) {
+        navLinks.classList.remove('mobile-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     setupPWA();
     renderAuthHeader();
+    initResponsiveNav();
     renderFooter();
     initQnaForms();
 
