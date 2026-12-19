@@ -120,80 +120,125 @@
         <span class="draft-indicator" id="onboard-draft-status" aria-live="polite"></span>
       </div>
 
-      <form id="onboard-form" class="card form-card" novalidate>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="creator-name" class="label">Full Name <span class="req">*</span></label>
-            <input id="creator-name" name="name" type="text" class="input" placeholder="e.g., Ananya Chatterjee" required />
-            <span class="field-error" id="err-name"></span>
+      <form id="onboard-form" class="card form-card" data-qna-form="onboard" novalidate>
+        <div class="qna-progress-wrap">
+          <div class="qna-progress-meta">
+            <span class="qna-step-label">Question 1 of 5</span>
+            <span class="qna-percent">20% Complete</span>
           </div>
-
-          <div class="form-group">
-            <label for="creator-handle" class="label">Instagram Handle <span class="req">*</span></label>
-            <input id="creator-handle" name="instagram_handle" type="text" class="input" placeholder="@kolkata_tastebuds" required />
-            <span class="field-error" id="err-handle"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="creator-niche" class="label">Primary Niche <span class="req">*</span></label>
-            <select id="creator-niche" name="niche" class="select" required>
-              <option value="">Select a niche</option>
-              <option value="Food & Cafes">Food &amp; Cafes</option>
-              <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
-              <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
-              <option value="Lifestyle">Lifestyle</option>
-            </select>
-            <span class="field-error" id="err-niche"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="creator-language" class="label">Primary Language <span class="req">*</span></label>
-            <select id="creator-language" name="language" class="select" required>
-              <option value="">Select language</option>
-              <option value="Bengali">Bengali</option>
-              <option value="English">English</option>
-              <option value="Hindi">Hindi</option>
-              <option value="Bilingual">Bilingual</option>
-            </select>
-            <span class="field-error" id="err-language"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="creator-city" class="label">City <span class="req">*</span></label>
-            <input id="creator-city" name="city" type="text" class="input" value="Kolkata" required />
-            <span class="field-error" id="err-city"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="creator-followers" class="label">Followers <span class="req">*</span></label>
-            <input id="creator-followers" name="followers" type="number" min="500" step="100" class="input" placeholder="e.g., 45000" required />
-            <span class="field-error" id="err-followers"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="creator-views" class="label">Average Reel Views <span class="req">*</span></label>
-            <input id="creator-views" name="avg_reel_views" type="number" min="100" step="100" class="input" placeholder="e.g., 18500" required />
-            <span class="field-error" id="err-views"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="creator-rate" class="label">Reel Rate (₹) <span class="req">*</span></label>
-            <input id="creator-rate" name="reel_rate" type="number" min="500" step="500" class="input" placeholder="e.g., 8500" required />
-            <span class="field-error" id="err-rate"></span>
-          </div>
-
-          <div class="form-group form-group-full">
-            <label for="creator-upi" class="label">UPI ID <span class="muted">(Optional — for fast creator payouts)</span></label>
-            <input id="creator-upi" name="upi_id" type="text" class="input" placeholder="e.g., ananya@okaxis" />
+          <div class="qna-progress-track">
+            <div class="qna-progress-fill" style="width: 20%;"></div>
           </div>
         </div>
 
-        <div class="form-footer">
-          <button type="button" id="onboard-reset-btn" class="btn btn-ghost">Clear Form</button>
-          <button type="submit" id="onboard-submit-btn" class="btn btn-gold">
-            <span class="btn-label">Submit Profile for Vetting</span>
-            <span class="spinner hidden" aria-hidden="true"></span>
-          </button>
+        <!-- Step 1 -->
+        <div class="qna-step active" data-step="1">
+          <h2 class="qna-question">1. What's your name &amp; Instagram handle?</h2>
+          <p class="qna-hint">So our Kolkata agency team knows who to pitch to brands.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="creator-name" class="label">Full Name <span class="req">*</span></label>
+              <input id="creator-name" name="name" type="text" class="input" placeholder="e.g., Ananya Chatterjee" required />
+              <span class="field-error" id="err-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="creator-handle" class="label">Instagram Handle <span class="req">*</span></label>
+              <input id="creator-handle" name="instagram_handle" type="text" class="input" placeholder="@kolkata_tastebuds" required />
+              <span class="field-error" id="err-handle"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="qna-step" data-step="2">
+          <h2 class="qna-question">2. What's your primary niche &amp; language?</h2>
+          <p class="qna-hint">We match you with Kolkata brands looking for your exact audience.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="creator-niche" class="label">Primary Niche <span class="req">*</span></label>
+              <select id="creator-niche" name="niche" class="select" required>
+                <option value="">Select a niche</option>
+                <option value="Food & Cafes">Food &amp; Cafes</option>
+                <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+                <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+                <option value="Lifestyle">Lifestyle</option>
+              </select>
+              <span class="field-error" id="err-niche"></span>
+            </div>
+            <div class="form-group">
+              <label for="creator-language" class="label">Primary Language <span class="req">*</span></label>
+              <select id="creator-language" name="language" class="select" required>
+                <option value="">Select language</option>
+                <option value="Bengali">Bengali</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Bilingual">Bilingual</option>
+              </select>
+              <span class="field-error" id="err-language"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="qna-step" data-step="3">
+          <h2 class="qna-question">3. Where are you based?</h2>
+          <p class="qna-hint">Influzo is launching first in Kolkata for local store visits &amp; shoots.</p>
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+              <label for="creator-city" class="label">City <span class="req">*</span></label>
+              <input id="creator-city" name="city" type="text" class="input" value="Kolkata" required />
+              <span class="field-error" id="err-city"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="qna-step" data-step="4">
+          <h2 class="qna-question">4. Share your reach &amp; Reel rate</h2>
+          <p class="qna-hint">Used by our middleman team when pitching your profile to brands.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="creator-followers" class="label">Followers <span class="req">*</span></label>
+              <input id="creator-followers" name="followers" type="number" min="500" step="100" class="input" placeholder="e.g., 45000" required />
+              <span class="field-error" id="err-followers"></span>
+            </div>
+            <div class="form-group">
+              <label for="creator-views" class="label">Average Reel Views <span class="req">*</span></label>
+              <input id="creator-views" name="avg_reel_views" type="number" min="100" step="100" class="input" placeholder="e.g., 18500" required />
+              <span class="field-error" id="err-views"></span>
+            </div>
+            <div class="form-group form-group-full">
+              <label for="creator-rate" class="label">Reel Rate (₹) <span class="req">*</span></label>
+              <input id="creator-rate" name="reel_rate" type="number" min="500" step="500" class="input" placeholder="e.g., 8500" required />
+              <span class="field-error" id="err-rate"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="qna-step" data-step="5">
+          <h2 class="qna-question">5. Optional: Add your UPI ID for payouts</h2>
+          <p class="qna-hint">Kept private on our backend — never shown publicly on the roster.</p>
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+              <label for="creator-upi" class="label">UPI ID <span class="muted">(Optional)</span></label>
+              <input id="creator-upi" name="upi_id" type="text" class="input" placeholder="e.g., ananya@okaxis" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer" style="justify-content: space-between;">
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-ghost qna-prev-btn hidden">&larr; Back</button>
+            <button type="button" id="onboard-reset-btn" class="btn btn-ghost">Reset</button>
+          </div>
+          <div>
+            <button type="button" class="btn btn-gold qna-next-btn">Next &rarr;</button>
+            <button type="submit" id="onboard-submit-btn" class="btn btn-gold qna-submit-btn hidden">
+              <span class="btn-label">Submit Profile for Vetting</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
       </form>
     </section>

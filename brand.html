@@ -146,51 +146,92 @@
       </div>
 
       <div class="campaign-layout">
-        <form id="campaign-form" class="card form-card" novalidate>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="brand-name" class="label">Brand Name <span class="req">*</span></label>
-              <input id="brand-name" name="brand_name" type="text" class="input" placeholder="e.g., Sienna Cafe & Roastery" required />
-              <span class="field-error" id="err-brand-name"></span>
+        <form id="campaign-form" class="card form-card" data-qna-form="campaign" novalidate>
+          <div class="qna-progress-wrap">
+            <div class="qna-progress-meta">
+              <span class="qna-step-label">Question 1 of 4</span>
+              <span class="qna-percent">25% Complete</span>
             </div>
-
-            <div class="form-group">
-              <label for="brand-email" class="label">Contact Email <span class="req">*</span></label>
-              <input id="brand-email" name="contact_email" type="email" class="input" placeholder="marketing@brand.in" required />
-              <span class="field-error" id="err-brand-email"></span>
-            </div>
-
-            <div class="form-group">
-              <label for="brand-niche" class="label">Target Niche <span class="req">*</span></label>
-              <select id="brand-niche" name="target_niche" class="select" required>
-                <option value="">Select target niche</option>
-                <option value="Food & Cafes">Food &amp; Cafes</option>
-                <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
-                <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
-                <option value="Lifestyle">Lifestyle</option>
-              </select>
-              <span class="field-error" id="err-brand-niche"></span>
-            </div>
-
-            <div class="form-group">
-              <label for="brand-budget" class="label">Creator Budget (₹) <span class="req">*</span></label>
-              <input id="brand-budget" name="creator_budget" type="number" min="1000" step="500" class="input" placeholder="e.g., 50000" required />
-              <span class="field-error" id="err-brand-budget"></span>
-            </div>
-
-            <div class="form-group form-group-full">
-              <label for="brand-notes" class="label">Campaign Brief Notes <span class="req">*</span></label>
-              <textarea id="brand-notes" name="brief_notes" rows="4" class="textarea" placeholder="Describe deliverables, launch dates, store visits, or shortlisted creators…" required></textarea>
-              <span class="field-error" id="err-brand-notes"></span>
+            <div class="qna-progress-track">
+              <div class="qna-progress-fill" style="width: 25%;"></div>
             </div>
           </div>
 
-          <div class="form-footer">
-            <button type="button" id="campaign-reset-btn" class="btn btn-ghost">Reset</button>
-            <button type="submit" id="campaign-submit-btn" class="btn btn-gold">
-              <span class="btn-label">Submit Campaign Brief</span>
-              <span class="spinner hidden" aria-hidden="true"></span>
-            </button>
+          <!-- Step 1 -->
+          <div class="qna-step active" data-step="1">
+            <h2 class="qna-question">1. What's your brand name &amp; contact email?</h2>
+            <p class="qna-hint">Our specialized Kolkata team will onboard your brand and send curated pitches.</p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="brand-name" class="label">Brand Name <span class="req">*</span></label>
+                <input id="brand-name" name="brand_name" type="text" class="input" placeholder="e.g., Sienna Cafe & Roastery" required />
+                <span class="field-error" id="err-brand-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="brand-email" class="label">Contact Email <span class="req">*</span></label>
+                <input id="brand-email" name="contact_email" type="email" class="input" placeholder="marketing@brand.in" required />
+                <span class="field-error" id="err-brand-email"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="qna-step" data-step="2">
+            <h2 class="qna-question">2. Which niche are you targeting?</h2>
+            <p class="qna-hint">We match you with vetted Kolkata creators in this exact category.</p>
+            <div class="form-grid" style="grid-template-columns: 1fr;">
+              <div class="form-group">
+                <label for="brand-niche" class="label">Target Niche <span class="req">*</span></label>
+                <select id="brand-niche" name="target_niche" class="select" required>
+                  <option value="">Select target niche</option>
+                  <option value="Food & Cafes">Food &amp; Cafes</option>
+                  <option value="Fashion & Jewellery">Fashion &amp; Jewellery</option>
+                  <option value="Tech & Gadgets">Tech &amp; Gadgets</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                </select>
+                <span class="field-error" id="err-brand-niche"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="qna-step" data-step="3">
+            <h2 class="qna-question">3. What's your Creator Budget (₹)?</h2>
+            <p class="qna-hint">Watch the live Investment Breakdown update on the right as you type.</p>
+            <div class="form-grid" style="grid-template-columns: 1fr;">
+              <div class="form-group">
+                <label for="brand-budget" class="label">Creator Budget (₹) <span class="req">*</span></label>
+                <input id="brand-budget" name="creator_budget" type="number" min="1000" step="500" class="input" placeholder="e.g., 50000" required />
+                <span class="field-error" id="err-brand-budget"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="qna-step" data-step="4">
+            <h2 class="qna-question">4. Describe your deliverables &amp; campaign brief</h2>
+            <p class="qna-hint">Share launch dates, store visit details, or shortlisted creator handles.</p>
+            <div class="form-grid" style="grid-template-columns: 1fr;">
+              <div class="form-group">
+                <label for="brand-notes" class="label">Campaign Brief Notes <span class="req">*</span></label>
+                <textarea id="brand-notes" name="brief_notes" rows="4" class="textarea" placeholder="Describe deliverables, launch dates, store visits, or shortlisted creators…" required></textarea>
+                <span class="field-error" id="err-brand-notes"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer" style="justify-content: space-between;">
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn btn-ghost qna-prev-btn hidden">&larr; Back</button>
+              <button type="button" id="campaign-reset-btn" class="btn btn-ghost">Reset</button>
+            </div>
+            <div>
+              <button type="button" class="btn btn-gold qna-next-btn">Next &rarr;</button>
+              <button type="submit" id="campaign-submit-btn" class="btn btn-gold qna-submit-btn hidden">
+                <span class="btn-label">Submit Campaign Brief</span>
+                <span class="spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
           </div>
         </form>
 

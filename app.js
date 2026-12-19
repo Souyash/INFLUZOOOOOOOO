@@ -904,6 +904,93 @@
   // Shared Creator Onboarding Form Handler (Admin & Influencer Pages)
   // =========================================================================
 
+  function initQnaForms() {
+    document.querySelectorAll('form[data-qna-form]').forEach((form) => {
+      const steps = Array.from(form.querySelectorAll('.qna-step'));
+      if (!steps.length) return;
+
+      const prevBtn = form.querySelector('.qna-prev-btn');
+      const nextBtn = form.querySelector('.qna-next-btn');
+      const submitBtn = form.querySelector('.qna-submit-btn');
+      const fillEl = form.querySelector('.qna-progress-fill');
+      const labelEl = form.querySelector('.qna-step-label');
+      const pctEl = form.querySelector('.qna-percent');
+      const resetBtn = form.querySelector('#onboard-reset-btn, #campaign-reset-btn');
+      let current = 0;
+
+      function renderStep() {
+        const total = steps.length;
+        const pct = Math.round(((current + 1) / total) * 100);
+        steps.forEach((s, idx) => s.classList.toggle('active', idx === current));
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (labelEl) labelEl.textContent = `Question ${current + 1} of ${total}`;
+        if (pctEl) pctEl.textContent = `${pct}% Complete`;
+        if (prevBtn) prevBtn.classList.toggle('hidden', current === 0);
+        if (nextBtn) nextBtn.classList.toggle('hidden', current === total - 1);
+        if (submitBtn) submitBtn.classList.toggle('hidden', current !== total - 1);
+      }
+
+      function validateCurrentStep() {
+        const activeStep = steps[current];
+        const inputs = Array.from(activeStep.querySelectorAll('input, select, textarea'));
+        let ok = true;
+        inputs.forEach((el) => {
+          const errSpan = el.parentElement ? el.parentElement.querySelector('.field-error') : null;
+          let msg = '';
+          if (el.hasAttribute('required') && !String(el.value || '').trim()) {
+            msg = 'This field is required.';
+          } else if (el.type === 'email' && el.value && !el.value.includes('@')) {
+            msg = 'Enter a valid email address.';
+          } else if (el.type === 'number' && el.min && Number(el.value) < Number(el.min)) {
+            msg = `Minimum value is ${el.min}.`;
+          }
+          if (errSpan) errSpan.textContent = msg;
+          el.classList.toggle('invalid', Boolean(msg));
+          if (msg) ok = false;
+        });
+        return ok;
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (!validateCurrentStep()) {
+            showToast('Please answer this question before continuing.', 'error');
+            return;
+          }
+          if (current < steps.length - 1) {
+            current += 1;
+            renderStep();
+          }
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (current > 0) {
+            current -= 1;
+            renderStep();
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          current = 0;
+          renderStep();
+        });
+      }
+
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          current = 0;
+          renderStep();
+        }, 0);
+      });
+
+      renderStep();
+    });
+  }
+
   function bindOnboardForm(onSuccess) {
     const form = document.getElementById('onboard-form');
     if (!form) return;
@@ -2588,6 +2675,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     setupPWA();
     renderAuthHeader();
+    initQnaForms();
 
     const retryBtn = document.getElementById('retry-api-btn');
     if (retryBtn) retryBtn.addEventListener('click', () => window.location.reload());
