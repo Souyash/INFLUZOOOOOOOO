@@ -116,10 +116,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border-bottom: 1px solid rgba(21, 128, 61, 0.12);
+  box-shadow: 0 8px 28px rgba(15, 23, 20, 0.04);
 }
 
 .header-inner {
@@ -501,36 +502,57 @@ body {
 }
 
 .btn-gold {
-  background: #15803d;
+  background: linear-gradient(120deg, #0f6b33, #15803d, #22c55e, #15803d);
+  background-size: 240% 240%;
+  animation: fluidGradient 6s ease infinite;
   color: #ffffff;
-  border: 1px solid #15803d;
-  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 24px rgba(21, 128, 61, 0.24);
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold:hover:not(:disabled)::after {
+  transform: translateX(120%);
 }
 
 .btn-gold:hover:not(:disabled) {
-  background: #166534;
-  border-color: #166534;
-  box-shadow: 0 12px 26px rgba(21, 128, 61, 0.3);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 30px rgba(21, 128, 61, 0.34);
 }
 
 .btn-outline-gold {
-  background: #ffffff;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 253, 244, 0.88));
   color: #15803d;
   border: 1px solid #bbf7d0;
-  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.04);
+  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.06);
 }
 
 .btn-outline-gold:hover:not(:disabled) {
-  background: #f0fdf4;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
   border-color: #15803d;
-  color: #166534;
+  color: #14532d;
+  box-shadow: 0 12px 26px rgba(21, 128, 61, 0.16);
 }
 
 .btn-secondary {
-  background: #166534;
+  background: linear-gradient(120deg, #14532d, #166534, #15803d);
+  background-size: 200% 200%;
   color: #ffffff;
-  border: 1px solid #166534;
-  box-shadow: 0 6px 16px rgba(22, 101, 52, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(22, 101, 52, 0.22);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -1419,9 +1441,11 @@ body {
   gap: 6px;
   padding: 6px 7px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(20, 61, 37, 0.1);
-  box-shadow: 0 12px 30px rgba(20, 61, 37, 0.08);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(240, 253, 244, 0.86));
+  border: 1px solid rgba(21, 128, 61, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px rgba(21, 128, 61, 0.09);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
 }
@@ -1479,16 +1503,129 @@ body {
 }
 
 .nav-link:hover {
-  color: #0f291e;
-  background: rgba(255, 252, 245, 0.82);
+  color: #092f20;
+  background: rgba(220, 252, 231, 0.72);
   transform: translateY(-2px) scale(1.04);
 }
 
 .nav-link.active {
   color: #ffffff;
-  background: #15803d;
-  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.28);
+  background: linear-gradient(120deg, #0f6b33, #15803d, #22c55e, #15803d);
+  background-size: 220% 220%;
+  animation: fluidGradient 6s ease infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 18px rgba(21, 128, 61, 0.28);
   transform: scale(1.03);
+}
+
+/* Fluid Banners */
+@keyframes fzMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fzBlobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -12px) scale(1.08); }
+}
+
+.fz-fluid-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  padding: 10px 0;
+  margin-bottom: 18px;
+  background: linear-gradient(120deg, #075b35, #15803d, #22c55e, #075b35);
+  background-size: 240% 240%;
+  animation: fluidGradient 8s ease infinite;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(21, 128, 61, 0.18);
+}
+
+.fz-fluid-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: fzMarquee 26s linear infinite;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.fz-fluid-banner:hover .fz-fluid-track {
+  animation-play-state: paused;
+}
+
+.fz-fluid-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fz-fluid-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #bbf7d0;
+  flex-shrink: 0;
+}
+
+.fz-fluid-cta-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  margin: 36px 0;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 52%, #ecfdf5 100%);
+  border: 1px solid #bbf7d0;
+  box-shadow: 0 18px 42px rgba(21, 128, 61, 0.1);
+}
+
+.fz-fluid-cta-banner::before,
+.fz-fluid-cta-banner::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(24px);
+  opacity: 0.65;
+  pointer-events: none;
+  animation: fzBlobDrift 9s ease-in-out infinite;
+}
+
+.fz-fluid-cta-banner::before {
+  width: 240px;
+  height: 240px;
+  top: -90px;
+  right: -40px;
+  background: radial-gradient(circle, #86efac, transparent 70%);
+}
+
+.fz-fluid-cta-banner::after {
+  width: 200px;
+  height: 200px;
+  bottom: -80px;
+  left: -30px;
+  background: radial-gradient(circle, #bbf7d0, transparent 70%);
+  animation-delay: 2.5s;
+}
+
+.fz-fluid-cta-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.fz-fluid-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .user-pill {
