@@ -1,4 +1,4 @@
-const CACHE_NAME = 'influzo-shell-v20';
+const CACHE_NAME = 'influzo-shell-v21';
 const SHELL_ASSETS = [
   './',
   './index.html',
