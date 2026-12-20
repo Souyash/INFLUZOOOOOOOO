@@ -1533,13 +1533,16 @@ body {
 .fz-fluid-banner {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-pill);
-  padding: 10px 0;
-  margin-bottom: 18px;
+  width: calc(100% - 24px);
+  max-width: 1080px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 12px auto 28px;
   background: linear-gradient(120deg, #075b35, #15803d, #22c55e, #075b35);
   background-size: 240% 240%;
   animation: fluidGradient 8s ease infinite;
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 10px 26px rgba(21, 128, 61, 0.18);
 }
 
