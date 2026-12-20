@@ -1223,24 +1223,29 @@
         })),
       ];
 
-      feedEl.innerHTML = items
-        .map(
-          (item) => `
+      handoffContent(
+        feedEl,
+        items
+          .map(
+            (item) => `
           <div class="activity-item">
             <span>${escapeHtml(item.text)}</span>
             <span class="tag">${escapeHtml(item.tag)}</span>
           </div>
         `
-        )
-        .join('');
+          )
+          .join('')
+      );
     }
 
     const featuredGrid = document.getElementById('landing-featured-grid');
     if (featuredGrid) {
       const featured = state.creators.filter((c) => c.status === 'Vetted').slice(0, 3);
-      featuredGrid.innerHTML = featured
-        .map(
-          (c) => `
+      handoffContent(
+        featuredGrid,
+        featured
+          .map(
+            (c) => `
           <article class="card creator-card">
             <div>
               <div class="creator-top">
@@ -1273,9 +1278,18 @@
             </div>
           </article>
         `
-        )
-        .join('');
+          )
+          .join('')
+      );
     }
+  }
+
+  function handoffContent(container, html) {
+    if (!container) return;
+    container.classList.remove('fz-handoff-in');
+    container.innerHTML = html;
+    void container.offsetWidth;
+    container.classList.add('fz-handoff-in');
   }
 
   function renderLandingLocked() {
@@ -1290,24 +1304,30 @@
 
     const feedEl = document.getElementById('landing-activity-feed');
     if (feedEl) {
-      feedEl.innerHTML = `
+      handoffContent(
+        feedEl,
+        `
         <div class="activity-item" style="flex-direction: column; align-items: flex-start; gap: 10px;">
           <span class="muted-text">Sign in to view live Kolkata creator onboarding and brand brief activity.</span>
           <a href="./auth.html" class="btn btn-gold btn-xs">Login / Sign Up to Unlock</a>
         </div>
-      `;
+      `
+      );
     }
 
     const featuredGrid = document.getElementById('landing-featured-grid');
     if (featuredGrid) {
-      featuredGrid.innerHTML = `
+      handoffContent(
+        featuredGrid,
+        `
         <article class="card" style="grid-column: 1 / -1; padding: 28px; text-align: center;">
           <p class="eyebrow">Private Agency Roster</p>
           <h3 style="margin: 0 0 8px; font-family: var(--font-display);">Sign In to View Vetted Kolkata Creators</h3>
           <p class="muted-text" style="margin: 0 0 16px;">Creator handles, reel rates, and campaign metrics are protected until login.</p>
           <a href="./auth.html" class="btn btn-gold btn-sm">Sign In to Fluenzly</a>
         </article>
-      `;
+      `
+      );
     }
   }
 
